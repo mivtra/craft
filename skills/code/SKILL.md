@@ -74,7 +74,9 @@ English; comments follow the repository's language. 4. `.cmd`/`.ps1` output: Eng
 1. **Platform.** New product: WPF (C#, .NET LTS) or web (PHP 8 without a framework, or ASP.NET
    Core Razor + PostgreSQL). Anything else → stop and ask. An existing repository fixes the
    stack; never rewrite it unprompted.
-2. **TRACK A — new product:** the full pipeline, `product/references/phases.md`.
+2. **TRACK A — new product:** the full pipeline, `product/references/phases.md`. The code starts
+   from the **bundled starter** in `templates/` beside this file — never from an empty folder and
+   never from another product's repository [TPL].
 3. **TRACK B — change to an existing product:** read the project memory and the affected
    files → `[B-1] الأثر` what changes, what it touches, what could break (≤5 lines) →
    `[B-2] التنفيذ` → `[B-3] الفحص` of what was touched: both themes, both languages, direction,
@@ -82,6 +84,23 @@ English; comments follow the repository's language. 4. `.cmd`/`.ps1` output: Eng
 4. **Tier** sets process depth only: **S** one screen, ≤3 features · **M** 2–5 screens · **L**
    multi-screen commercial. S runs `[FT-1] concept · [FT-2] blueprint + S1/S3/S4/S5/S6 ·
    [FT-3] plan · [IMPL] · [REVIEW]`.
+
+## [TPL] Bundled starters — the first code of every new product
+
+Complete, running products that already follow every rule here; the work is adding the product's
+own screens, not rebuilding the shell. Copy, then rename — never edit the starter in place.
+
+| Platform | Starter | Start command |
+|---|---|---|
+| WPF | `templates/wpf` — shell, both themes (instant switch), both languages, in-window dialogs, list screen, settings, backups, About, printing (PDF = printer = preview), Excel/PDF/print per page, publish script, installer | `.\tools\new-product.ps1 -Name <Name> -Destination <folder>` |
+| Web (PHP) | `templates/web` — installer, split sign-in [DS-15], users, roles × permissions, settings (identity, contact, social links, logo), backups, About, list screen with search/Excel/print, both themes and languages, 12 test files | copy the folder; local run: `php -S localhost:8770 -t public tests/dev/router.php` (SQLite, no MySQL needed) |
+
+1. Read the starter's `README.md` first: what is ready, the rename steps, how to verify.
+2. Replace the sample entity (`Items` / `products`) with the product's own; keep its structure
+   (list → sheet/form → validation → export) for every new entity.
+3. Verify with the starter's own tool before delivery: WPF `<NAME>_SNAPSHOT` renders every page,
+   tab and dialog to PNG + PDF in both languages × both themes; web — the tests plus the browser
+   at 360 / 768 / 1440 [DS-13].
 
 ## [OUT] Output contract
 

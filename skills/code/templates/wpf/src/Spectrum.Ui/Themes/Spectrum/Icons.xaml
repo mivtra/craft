@@ -1,0 +1,83 @@
+﻿<!--
+    Icons.xaml (Spectrum) — نفس مفاتيح Font Awesome في الهوية السابقة، مع رموز مساحة العمل.
+    نفس الأيقونات الموجودة في نسخة الويب، بنفس المعنى، حتى يبقى التعرّف البصري واحداً.
+    الاستخدام: <TextBlock Style="{StaticResource Icon}" Text="{StaticResource IconEdit}"/>
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- إجراءات الصف داخل الجدول (عمود "الإجراءات") -->
+    <sys:String x:Key="IconView">&#xf06e;</sys:String>      <!-- fa-eye        عرض -->
+    <sys:String x:Key="IconEdit">&#xf044;</sys:String>      <!-- fa-pen-to-square تعديل -->
+    <sys:String x:Key="IconDelete">&#xf1f8;</sys:String>    <!-- fa-trash      حذف -->
+    <sys:String x:Key="IconBarcode">&#xf02a;</sys:String>   <!-- fa-barcode    باركود -->
+    <sys:String x:Key="IconReturn">&#xf0e2;</sys:String>    <!-- fa-rotate-left استرداد -->
+
+    <!-- التنقّل -->
+    <sys:String x:Key="IconDashboard">&#xf200;</sys:String> <!-- fa-chart-pie -->
+    <sys:String x:Key="IconItems">&#xf468;</sys:String>     <!-- fa-boxes-stacked -->
+    <sys:String x:Key="IconTransactions">&#xf362;</sys:String><!-- fa-exchange-alt -->
+    <sys:String x:Key="IconCustody">&#xf4bd;</sys:String>   <!-- fa-hand-holding -->
+    <sys:String x:Key="IconCategories">&#xf02c;</sys:String><!-- fa-tags -->
+    <sys:String x:Key="IconUnits">&#xf545;</sys:String>     <!-- fa-ruler -->
+    <sys:String x:Key="IconSuppliers">&#xf0d1;</sys:String> <!-- fa-truck -->
+    <sys:String x:Key="IconEmployees">&#xf0c0;</sys:String> <!-- fa-users -->
+    <sys:String x:Key="IconReports">&#xf15c;</sys:String>   <!-- fa-file-alt -->
+    <sys:String x:Key="IconSettings">&#xf013;</sys:String>  <!-- fa-cog -->
+    <sys:String x:Key="IconWarehouse">&#xf494;</sys:String> <!-- fa-warehouse -->
+
+    <!-- الإحصائيات وشاشة التحكم -->
+    <sys:String x:Key="IconCubes">&#xf1b3;</sys:String>     <!-- fa-cubes -->
+    <sys:String x:Key="IconWarning">&#xf071;</sys:String>   <!-- fa-triangle-exclamation -->
+    <sys:String x:Key="IconChart">&#xf201;</sys:String>     <!-- fa-chart-line -->
+
+    <!-- الحركات والإجراءات العامة -->
+    <sys:String x:Key="IconIn">&#xf063;</sys:String>        <!-- fa-arrow-down  وارد -->
+    <sys:String x:Key="IconOut">&#xf062;</sys:String>       <!-- fa-arrow-up    صادر -->
+    <sys:String x:Key="IconAdd">&#xf067;</sys:String>       <!-- fa-plus -->
+    <sys:String x:Key="IconSave">&#xf0c7;</sys:String>      <!-- fa-save -->
+    <sys:String x:Key="IconSearch">&#xf002;</sys:String>    <!-- fa-magnifying-glass -->
+    <sys:String x:Key="IconExcel">&#xf1c3;</sys:String>     <!-- fa-file-excel -->
+    <sys:String x:Key="IconImport">&#xf56f;</sys:String>    <!-- fa-file-import -->
+    <sys:String x:Key="IconPrint">&#xf02f;</sys:String>     <!-- fa-print -->
+    <sys:String x:Key="IconMenu">&#xf0c9;</sys:String>      <!-- fa-bars -->
+    <sys:String x:Key="IconClose">&#xf00d;</sys:String>     <!-- fa-xmark -->
+
+    <!-- الإشعارات -->
+    <sys:String x:Key="IconSuccess">&#xf058;</sys:String>   <!-- fa-circle-check -->
+    <sys:String x:Key="IconError">&#xf057;</sys:String>     <!-- fa-circle-xmark -->
+    <sys:String x:Key="IconInfo">&#xf05a;</sys:String>      <!-- fa-circle-info -->
+
+    <!-- Spectrum workspace glyphs (Font Awesome Solid) -->
+    <sys:String x:Key="IconMove">&#xf047;</sys:String>         <!-- fa-arrows-up-down-left-right -->
+    <sys:String x:Key="IconBrush">&#xf1fc;</sys:String>        <!-- fa-paintbrush -->
+    <sys:String x:Key="IconCrop">&#xf125;</sys:String>         <!-- fa-crop -->
+    <sys:String x:Key="IconText">&#xf031;</sys:String>         <!-- fa-font -->
+    <sys:String x:Key="IconHand">&#xf256;</sys:String>         <!-- fa-hand -->
+    <sys:String x:Key="IconZoom">&#xf00e;</sys:String>         <!-- fa-magnifying-glass-plus -->
+    <sys:String x:Key="IconImage">&#xf03e;</sys:String>        <!-- fa-image -->
+    <sys:String x:Key="IconFolder">&#xf07b;</sys:String>       <!-- fa-folder -->
+    <sys:String x:Key="IconLayers">&#xf5fd;</sys:String>       <!-- fa-layer-group -->
+    <sys:String x:Key="IconSliders">&#xf1de;</sys:String>      <!-- fa-sliders -->
+    <sys:String x:Key="IconCheck">&#xf00c;</sys:String>        <!-- fa-check -->
+    <sys:String x:Key="IconMinus">&#xf068;</sys:String>        <!-- fa-minus -->
+    <sys:String x:Key="IconChevronDown">&#xf078;</sys:String>  <!-- fa-chevron-down -->
+    <sys:String x:Key="IconChevronRight">&#xf054;</sys:String> <!-- fa-chevron-right -->
+    <sys:String x:Key="IconChevronLeft">&#xf053;</sys:String>  <!-- fa-chevron-left -->
+
+    <sys:String x:Key="IconCalendar">&#xf133;</sys:String>  <!-- fa-calendar -->
+
+    <!-- Server and services (server and service screens) -->
+    <sys:String x:Key="IconDatabase">&#xf1c0;</sys:String>    <!-- fa-database -->
+    <sys:String x:Key="IconServer">&#xf233;</sys:String>      <!-- fa-server -->
+    <sys:String x:Key="IconPlay">&#xf04b;</sys:String>        <!-- fa-play -->
+    <sys:String x:Key="IconStop">&#xf04d;</sys:String>        <!-- fa-stop -->
+    <sys:String x:Key="IconRestart">&#xf2f9;</sys:String>     <!-- fa-rotate-right -->
+    <sys:String x:Key="IconGlobe">&#xf0ac;</sys:String>       <!-- fa-globe -->
+    <sys:String x:Key="IconCopy">&#xf0c5;</sys:String>        <!-- fa-copy -->
+    <sys:String x:Key="IconShield">&#xf3ed;</sys:String>      <!-- fa-shield-halved -->
+    <sys:String x:Key="IconQrCode">&#xf029;</sys:String>      <!-- fa-qrcode -->
+    <sys:String x:Key="IconExternal">&#xf35d;</sys:String>    <!-- fa-arrow-up-right-from-square -->
+    <sys:String x:Key="IconKey">&#xf084;</sys:String>         <!-- fa-key -->
+</ResourceDictionary>

@@ -1,0 +1,12 @@
+<dialogs:DialogBase x:Class="StarterApp.Views.Dialogs.AlertDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:dialogs="clr-namespace:StarterApp.Views.Dialogs"
+        Mode="Center" Width="460" Icon="&#xf05a;">
+    <dialogs:DialogBase.Footer>
+        <StackPanel Style="{StaticResource DialogFooter}">
+            <Button Style="{StaticResource BtnPrimary}" Content="{DynamicResource L_Ok}" IsDefault="True" Click="OnAccept"/>
+        </StackPanel>
+    </dialogs:DialogBase.Footer>
+    <TextBlock x:Name="MessageText" TextWrapping="Wrap" LineHeight="24" Foreground="{StaticResource TextBrush}"/>
+</dialogs:DialogBase>

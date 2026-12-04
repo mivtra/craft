@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The Spectrum identity: tokens, control styles and icons for dark, light and high contrast.
+       Merge Themes/Spectrum/AppTheme.xaml once in App.xaml; never copy a theme file into a
+       product, and never put a literal color or size in a product screen [DS-1]. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Spectrum.Ui</RootNamespace>
+    <AssemblyName>Spectrum.Ui</AssemblyName>
+    <AssemblyTitle>Spectrum UI identity</AssemblyTitle>
+    <AssemblyDescription>Spectrum tokens, controls and icons: dark, light, high contrast</AssemblyDescription>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+    <SatelliteResourceLanguages>en;ar</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+</Project>

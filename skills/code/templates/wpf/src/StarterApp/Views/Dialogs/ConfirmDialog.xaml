@@ -1,0 +1,14 @@
+<dialogs:DialogBase x:Class="StarterApp.Views.Dialogs.ConfirmDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:dialogs="clr-namespace:StarterApp.Views.Dialogs"
+        Mode="Center" Width="460" Icon="&#xf059;">
+    <!-- تأكيد داخل النافذة: سطر واحد واضح وزرّان، والأساسي في النهاية [DS-9.4] -->
+    <dialogs:DialogBase.Footer>
+        <StackPanel Style="{StaticResource DialogFooter}">
+            <Button Style="{StaticResource BtnSecondary}" Content="{DynamicResource L_Cancel}" Click="OnCancelDialog" Margin="0,0,8,0"/>
+            <Button x:Name="YesButton" Style="{StaticResource BtnPrimary}" Content="{DynamicResource L_YesContinue}" IsDefault="True" Click="OnAccept"/>
+        </StackPanel>
+    </dialogs:DialogBase.Footer>
+    <TextBlock x:Name="MessageText" TextWrapping="Wrap" LineHeight="24" Foreground="{StaticResource TextBrush}"/>
+</dialogs:DialogBase>

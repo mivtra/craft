@@ -1,5 +1,24 @@
 # Changelog — Mivtra Craft
 
+## 1.1.0
+
+- **Bundled starters** in `code/templates/`: every new product starts from a complete, running
+  product instead of an empty folder or another product's repository.
+  - `wpf` (free and Pro): shell with collapsible sidebar, dark and light themes switched
+    instantly, Arabic and English, in-window dialogs, a list screen with search and
+    Excel / PDF / print per page, settings, backups, About, printing (logo, letterhead, paper,
+    margins — one PDF layout for file, preview and printer), publish script and installer,
+    `new-product.ps1`, and a snapshot mode that renders every page, tab and dialog to PNG + PDF.
+  - `web` (Pro): PHP installer, split sign-in screen, users, roles × permissions, settings
+    (identity, contact, nine social links, light/dark logo), backups, About, list screen,
+    12 test files, local run on SQLite.
+- `design` [DS-12] #6: icon + label cells keep their icons on one vertical line.
+- `design` [DS-15]: the sign-in screen is a full-screen split — brand side at the start with the
+  company logo from Settings, form at the end with language and theme, and a footer with contact
+  details, social links, copyright and version; it fits every screen from 360 px.
+- Web starter accent is blue, the same as its sign-in screen.
+- Browser confirm popups replaced by an in-page dialog in the web starter.
+
 ## 1.0.5
 
 - `studio`: mandatory safe margin in every frame and format — only the background photo is

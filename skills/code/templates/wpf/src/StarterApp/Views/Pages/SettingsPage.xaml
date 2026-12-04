@@ -1,0 +1,132 @@
+<UserControl x:Class="StarterApp.Views.Pages.SettingsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ctl="clr-namespace:StarterApp.Views.Controls"
+             xmlns:h="clr-namespace:StarterApp.Helpers">
+    <!-- Settings: compact, side tabs, several fields per row — no large empty areas [DS-16] #7.
+         Everything the user can configure lives here, nothing is hard-coded. -->
+    <DockPanel>
+        <ctl:PageHeader DockPanel.Dock="Top" Title="{DynamicResource L_Nav_Settings}" Subtitle="{DynamicResource L_Settings_Lead}">
+            <ctl:PageHeader.Actions>
+                <Button Style="{StaticResource BtnPrimary}" Click="OnSave">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock FontFamily="{StaticResource IconFont}" Text="&#xf00c;" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                        <TextBlock Text="{DynamicResource L_Save}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+            </ctl:PageHeader.Actions>
+        </ctl:PageHeader>
+
+        <TabControl Style="{StaticResource SideTabs}">
+            <TabItem Style="{StaticResource SideTab}" Header="{DynamicResource L_Settings_General}" Tag="&#xf1ad;" h:NavProps.Hue="{StaticResource HueBlue}" ToolTip="{DynamicResource L_Settings_GeneralLead}">
+                <Border Style="{StaticResource SettingsCard}">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource SettingsCardTitle}" Text="{DynamicResource L_Settings_General}"/>
+                        <UniformGrid Columns="2">
+                            <StackPanel Style="{StaticResource Field}">
+                                <TextBlock Style="{StaticResource FormLabel}" Text="{DynamicResource L_Settings_Company}"/>
+                                <TextBox x:Name="CompanyBox" Style="{StaticResource InputStretch}"/>
+                            </StackPanel>
+                            <StackPanel Style="{StaticResource Field}">
+                                <TextBlock Style="{StaticResource FormLabel}" Text="{DynamicResource L_Settings_Currency}"/>
+                                <TextBox x:Name="CurrencyBox" Style="{StaticResource InputStretch}"/>
+                            </StackPanel>
+                        </UniformGrid>
+                    </StackPanel>
+                </Border>
+            </TabItem>
+            <TabItem Style="{StaticResource SideTab}" Header="{DynamicResource L_Settings_Backup}" Tag="&#xf1c0;" h:NavProps.Hue="{StaticResource HueTeal}" ToolTip="{DynamicResource L_Settings_BackupLead}">
+                <Border Style="{StaticResource SettingsCard}">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource SettingsCardTitle}" Text="{DynamicResource L_Settings_Backup}"/>
+                        <StackPanel Style="{StaticResource Field}">
+                            <TextBlock Style="{StaticResource FormLabel}" Text="{DynamicResource L_Settings_BackupFolder}"/>
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                <TextBox x:Name="BackupFolderBox" Style="{StaticResource InputStretch}" FlowDirection="LeftToRight"/>
+                                <Button Grid.Column="1" Style="{StaticResource BtnSecondary}" Margin="8,0,0,0" Content="{DynamicResource L_Browse}" Click="OnBrowse"/>
+                            </Grid>
+                        </StackPanel>
+                        <UniformGrid Columns="2">
+                            <StackPanel Style="{StaticResource Field}">
+                                <TextBlock Style="{StaticResource FormLabel}" Text="{DynamicResource L_Settings_AutoBackup}"/>
+                                <ComboBox x:Name="ScheduleBox" Style="{StaticResource SelectStretch}" DisplayMemberPath="Text" SelectedValuePath="Days"/>
+                            </StackPanel>
+                            <StackPanel Style="{StaticResource Field}">
+                                <TextBlock Style="{StaticResource FormLabel}" Text="{DynamicResource L_Settings_Keep}"/>
+                                <TextBox x:Name="KeepBox" Style="{StaticResource InputStretch}"/>
+                            </StackPanel>
+                        </UniformGrid>
+                        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                            <Button Style="{StaticResource BtnSecondary}" Click="OnBackupNow">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock FontFamily="{StaticResource IconFont}" Text="&#xf1c0;" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                    <TextBlock Text="{DynamicResource L_Menu_Backup}" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                            <TextBlock x:Name="LastBackupText" Style="{StaticResource TextMuted}" VerticalAlignment="Center" Margin="12,0,0,0"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </TabItem>
+            <!-- Printing [PRT-2] (proven layout: Settings → Printing): paper, logo, letterhead, footer. -->
+            <TabItem Style="{StaticResource SideTab}" Header="{DynamicResource L_Settings_Printing}" Tag="&#xf02f;" h:NavProps.Hue="{StaticResource HuePurple}" ToolTip="{DynamicResource L_Settings_PrintingLead}">
+                <Border Style="{StaticResource SettingsCard}">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource SettingsCardTitle}" Text="{DynamicResource L_Settings_Printing}"/>
+                        <UniformGrid Columns="3">
+                            <StackPanel Style="{StaticResource Field}">
+                                <TextBlock Style="{StaticResource FormLabel}" Text="{DynamicResource L_Print_Paper}"/>
+                                <ComboBox x:Name="PaperBox" Style="{StaticResource SelectStretch}"/>
+                            </StackPanel>
+                            <StackPanel Style="{StaticResource Field}">
+                                <TextBlock Style="{StaticResource FormLabel}" Text="{DynamicResource L_Print_Margin}"/>
+                                <TextBox x:Name="MarginBox" Style="{StaticResource InputStretch}"/>
+                            </StackPanel>
+                            <StackPanel Style="{StaticResource Field}" VerticalAlignment="Bottom">
+                                <CheckBox x:Name="LandscapeBox" Content="{DynamicResource L_Print_Landscape}" Margin="0,0,0,8"/>
+                            </StackPanel>
+                        </UniformGrid>
+                        <UniformGrid Columns="2">
+                            <StackPanel Style="{StaticResource Field}">
+                                <TextBlock Style="{StaticResource FormLabel}" Text="{DynamicResource L_Print_Logo}"/>
+                                <StackPanel Orientation="Horizontal">
+                                    <Button Style="{StaticResource BtnSecondary}" Content="{DynamicResource L_Choose}" Click="OnChooseLogo"/>
+                                    <Button Style="{StaticResource BtnQuiet}" Content="{DynamicResource L_Remove}" Click="OnRemoveLogo" Margin="8,0,0,0"/>
+                                    <TextBlock x:Name="LogoState" Style="{StaticResource TextMuted}" VerticalAlignment="Center" Margin="12,0,0,0"/>
+                                </StackPanel>
+                            </StackPanel>
+                            <StackPanel Style="{StaticResource Field}">
+                                <TextBlock Style="{StaticResource FormLabel}" Text="{DynamicResource L_Print_LogoHeight}"/>
+                                <TextBox x:Name="LogoHeightBox" Style="{StaticResource InputStretch}"/>
+                            </StackPanel>
+                            <StackPanel Style="{StaticResource Field}">
+                                <TextBlock Style="{StaticResource FormLabel}" Text="{DynamicResource L_Print_Letterhead}"/>
+                                <StackPanel Orientation="Horizontal">
+                                    <Button Style="{StaticResource BtnSecondary}" Content="{DynamicResource L_Choose}" Click="OnChooseLetterhead"/>
+                                    <Button Style="{StaticResource BtnQuiet}" Content="{DynamicResource L_Remove}" Click="OnRemoveLetterhead" Margin="8,0,0,0"/>
+                                    <TextBlock x:Name="LetterheadState" Style="{StaticResource TextMuted}" VerticalAlignment="Center" Margin="12,0,0,0"/>
+                                </StackPanel>
+                            </StackPanel>
+                            <StackPanel Style="{StaticResource Field}" VerticalAlignment="Bottom">
+                                <CheckBox x:Name="LogoOverBox" Content="{DynamicResource L_Print_LogoOver}" Margin="0,0,0,8"/>
+                            </StackPanel>
+                            <StackPanel Style="{StaticResource Field}">
+                                <TextBlock Style="{StaticResource FormLabel}" Text="{DynamicResource L_Print_ContentTop}"/>
+                                <TextBox x:Name="TopBox" Style="{StaticResource InputStretch}"/>
+                            </StackPanel>
+                            <StackPanel Style="{StaticResource Field}">
+                                <TextBlock Style="{StaticResource FormLabel}" Text="{DynamicResource L_Print_ContentBottom}"/>
+                                <TextBox x:Name="BottomBox" Style="{StaticResource InputStretch}"/>
+                            </StackPanel>
+                        </UniformGrid>
+                        <StackPanel Style="{StaticResource Field}">
+                            <TextBlock Style="{StaticResource FormLabel}" Text="{DynamicResource L_Print_Footer}"/>
+                            <TextBox x:Name="FooterBox" Style="{StaticResource InputStretch}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </TabItem>
+        </TabControl>
+    </DockPanel>
+</UserControl>

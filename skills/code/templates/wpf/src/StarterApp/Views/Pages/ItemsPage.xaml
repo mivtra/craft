@@ -1,0 +1,61 @@
+<UserControl x:Class="StarterApp.Views.Pages.ItemsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ctl="clr-namespace:StarterApp.Views.Controls">
+    <!-- A list screen [W7]: header with Excel/PDF + primary action, search toolbar, table, empty
+         state. Copy this page for every list in the product; change the columns only. -->
+    <ctl:ListPage x:Name="List" Title="{DynamicResource L_Items_Title}" Subtitle="{DynamicResource L_Items_Lead}"
+                  EmptyText="{DynamicResource L_EmptyList}" EmptyActionLabel="{DynamicResource L_Add}">
+        <ctl:ListPage.HeaderActions>
+            <Button Style="{StaticResource BtnPrimary}" Click="OnAdd">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock FontFamily="{StaticResource IconFont}" Text="&#xf067;" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                    <TextBlock Text="{DynamicResource L_Add}" VerticalAlignment="Center"/>
+                </StackPanel>
+            </Button>
+        </ctl:ListPage.HeaderActions>
+        <ctl:ListPage.Toolbar>
+            <TextBox x:Name="SearchBox" Style="{StaticResource SearchInput}" Tag="{DynamicResource L_Search}" Width="320"
+                     HorizontalAlignment="Left" TextChanged="OnSearch"/>
+        </ctl:ListPage.Toolbar>
+
+        <!-- Grid.IsSharedSizeScope: the category label column has one width in every row, so the
+             centered icon + label block is the same width everywhere and the icons form one
+             vertical line [DS-12] #6. -->
+        <DataGrid x:Name="Table" Style="{StaticResource DataTable}" Grid.IsSharedSizeScope="True" MouseDoubleClick="OnEditRow">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="{DynamicResource L_Date}" Binding="{Binding Date, Converter={StaticResource DateConverter}}" Width="120" ElementStyle="{StaticResource CellText}"/>
+                <DataGridTextColumn Header="{DynamicResource L_Item_Title}" Binding="{Binding Title}" Width="*" ElementStyle="{StaticResource CellText}"/>
+                <DataGridTemplateColumn Header="{DynamicResource L_Item_Category}" Width="200" SortMemberPath="Category">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto" SharedSizeGroup="CategoryLabel"/>
+                                </Grid.ColumnDefinitions>
+                                <ContentControl Style="{StaticResource HueTile}" Width="28" Height="28" FontSize="13"
+                                                Content="{Binding CategoryIcon}" Foreground="{Binding CategoryHue}"/>
+                                <TextBlock Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center"
+                                           Text="{Binding Category, Converter={StaticResource EnumText}}"/>
+                            </Grid>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTextColumn Header="{DynamicResource L_Item_Amount}" Binding="{Binding Amount, Converter={StaticResource Money}}" Width="140" ElementStyle="{StaticResource CellText}"/>
+                <DataGridTemplateColumn Header="{DynamicResource L_Actions}" Width="120">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <StackPanel Style="{StaticResource RowActions}">
+                                <Button Style="{StaticResource IconBtnSuccess}" Margin="{StaticResource RowActionGap}" Click="OnEdit"
+                                        Content="{StaticResource IconEdit}" ToolTip="{DynamicResource L_Edit}"/>
+                                <Button Style="{StaticResource IconBtnDanger}" Margin="{StaticResource RowActionGap}" Click="OnDelete"
+                                        Content="{StaticResource IconDelete}" ToolTip="{DynamicResource L_Delete}"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+    </ctl:ListPage>
+</UserControl>

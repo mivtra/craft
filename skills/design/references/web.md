@@ -86,7 +86,7 @@ login title 24 Bold · KPI value 28 Bold.
 | `.sidebar` … `.sidebar-collapsed` | see [DS-4]; collapse class on `<html>` set by an inline head script before paint |
 | `.topbar` | sticky, `--surface`, bottom border, search grows, `.prefs` (language + theme) at end |
 | `.tabbar` | phone only: fixed bottom grid of 5 icon+label links |
-| `.auth` `.auth__card` `.auth__head` | login card [DS-15] |
+| `.auth-page` `.auth-split` `.auth-main` `.auth-aside` `.auth-foot` | split sign-in screen and its page footer [DS-15] |
 | `.kv` | icon + label / value rows — About and license tab |
 
 ## Breakpoints

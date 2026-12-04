@@ -1,6 +1,6 @@
 ---
 name: "design"
-description: "Visual design authority for every {Brand} product — web (PHP / ASP.NET) and C# WPF. One identity modelled on the Craft web identity (`kit-web`): Cairo font, light AND dark themes, Arabic AND English with RTL/LTR, collapsible icon sidebar, the Craft login card, the compact About window, strict alignment, soft motion, strict responsive fit. Use for ANY screen, page, window, form, table, dialog, theme, XAML, CSS, color, size, icon, layout, animation or style work — even when the request sounds purely functional (\"add a suppliers screen\"). Part of the code · product · design set."
+description: "Visual design authority for every {Brand} product — web (PHP / ASP.NET) and C# WPF. One identity modelled on the Craft web identity (`kit-web`): Cairo font, light AND dark themes, Arabic AND English with RTL/LTR, collapsible icon sidebar, the split sign-in screen (logo, contact and social links from Settings), the compact About window, strict alignment, soft motion, strict responsive fit. Use for ANY screen, page, window, form, table, dialog, theme, XAML, CSS, color, size, icon, layout, animation or style work — even when the request sounds purely functional (\"add a suppliers screen\"). Part of the code · product · design set."
 ---
 
 # Design — how every {Brand} product looks
@@ -23,7 +23,7 @@ in one line). Design never loads the other two.
 1. **Reference identity = the Craft web identity (`kit-web`)**; `kit-web` is the reference for motion and
    status display. Every product is a sibling: same font, shell, login, About, radii, shadows, icons.
 2. **Light and dark themes, always.** Same token names, two value sets. Switch in the top bar
-   (WPF: the View menu) and on the login card; the switch is **instant**, never "at the next
+   (WPF: the View menu) and on the sign-in screen; the switch is **instant**, never "at the next
    start" [DS-7]. Saved per user [PRD-5].
 3. **Arabic and English, always**, switched at run time; direction from the language.
 4. **Cairo**, embedded/self-hosted, the only typeface; sizes from the platform ramp; never a setting.
@@ -189,6 +189,14 @@ a centered in-window card [DS-17] with the layout of `Shared` `{Brand}.Ui.Views.
 5. **Tables, on screen and printed, center every column — header and cells alike**: one rule for both languages, so a header never sits on one side while its
    cells sit on the other. Long free text (notes, descriptions) is the only exception: it
    starts at the reading start.
+6. **Icon + label cells (category, type, status with an icon) line their icons up in one
+   vertical line**. Centering such a cell makes each icon drift with
+   its label's length, which looks ragged. The cell's content is one block as wide as the
+   column's widest item: the icon in a fixed-width slot at the reading start, the label after
+   it. The block itself is centered in the column, so the header stays centered over it
+   (web: `inline-grid; grid-template-columns: <icon> auto; justify-content: start` inside a
+   centered wrapper of the column's max width; WPF: a two-column `Grid` with a fixed icon
+   column in a `SharedSizeGroup`). Same icon size and tile size in every row.
 
 ## [DS-13] Verification — mandatory before delivery
 
@@ -199,7 +207,7 @@ a centered in-window card [DS-17] with the layout of `Shared` `{Brand}.Ui.Views.
 3. **Fail on:** literal color/size outside the token file · second primary button · icon-only
    control without tooltip · text clipped or overlapping an icon · horizontal page scroll · an
    input with `dir` · a one-theme token · a hover/selected state unreadable in either theme ·
-   anything in [DS-16] misaligned · a bar or rail short of full height/width · a password field
+   anything in [DS-16] misaligned · icons in an icon + label column not on one vertical line · a bar or rail short of full height/width · a password field
    without the eye · a screen not checked in both themes and languages · a popup window opened
    after the main window exists [DS-17] · a theme change that needs a restart · an export or
    backup icon in the top bar · a table page without Excel/PDF in its header · a multi-line
@@ -214,23 +222,39 @@ a centered in-window card [DS-17] with the layout of `Shared` `{Brand}.Ui.Views.
 2. WPF: fits **1366×768 at 150%, Arabic**, no clipping, no vertical scrollbar on fixed content.
 3. Blocks fill their container's width; a layout that only fits the developer's monitor is a defect.
 
-## [DS-15] Login — the Craft login card
+## [DS-15] Login — the split screen
 
-Centered card, max 420, padding 24, dialog radius, `--shadow-md`.
-1. Head: mark tile + product + company · language button + theme icon at the end · divider.
-2. Title 24 Bold + one lead line.
-3. "Login name or email" with a user icon · Password with lock icon and eye. Both inherit
-   direction [DS-12]; label, text and icon start on the same edge.
-4. `Remember me` at the start · `Forgot password?` at the end (web).
-5. Full-width primary button with the login icon; disabled while submitting.
-6. Errors as a danger flash above the fields; the typed name is kept.
-7. Forgot/reset screens use the same card. Desktop products with users show it in its own
-   window, since it comes before the main window exists [DS-17].
+The sign-in screen of the proven web product, matched exactly. Built
+ready in `code/templates/web/app/Views/layouts/auth.php`; WPF draws the same layout in its own
+window [DS-17].
+1. **Full screen, two panels**: brand side 46 % at the reading start (right in Arabic), form side
+   54 % at the end. Self-contained page (its own palette and inline icons), so it renders before
+   the rest of the assets.
+2. **Brand side**, full height: a fixed deep gradient of the product colour that stays deep in
+   **both** themes, two soft circles, then the **company logo from Settings** on a white rounded
+   64 px tile (dark variant in the dark theme; no tile until one is uploaded), product name,
+   tagline or company, three feature lines with a check.
+3. **Form side**: language (the other language's name) + theme (moon / sun) as small bordered
+   buttons at its top end; the form centred in a 440 px column: the page title, then "Login name
+   or email" with a user icon · Password with lock icon and eye. Both inherit direction [DS-12].
+4. `Remember me` at the start · `Forgot password?` at the end; full-width primary button with
+   the login icon.
+5. Errors as a danger alert above the fields; the typed name is kept.
+6. **Footer pinned to the bottom of the form column**: contact details (phone, e-mail, address),
+   social links as 34 px icon buttons, then © year + company and the **version**. Contact and
+   social links are **Settings fields** (tab «الهوية والتواصل»); each shows only when filled.
+   Links are http(s) only.
+7. **Every screen**: below 760 px the brand side becomes a bar above the form (logo + name,
+   features hidden); no horizontal scroll from 360 px. Check desktop, tablet and phone, both
+   themes and both languages [DS-13].
+8. Forgot/reset screens use the same split and footer. Desktop products with users show it in its
+   own window, since it comes before the main window exists [DS-17].
 
 ## [DS-16] Alignment and spacing — «المحاذاة من أهم القواعد»
 
 1. Things of one kind form one column: **status pills share one width** (the widest label, per
-   language) with centered text; table columns are centered [DS-12] #5; action icons share a grid.
+   language) with centered text; table columns are centered [DS-12] #5; icons in an icon + label column form
+   one vertical line [DS-12] #6; action icons share a grid.
 2. A status and its indicator (progress ladder, dot, count) sit **side by side in the same
    order everywhere** that status appears — lists, cards, details, reports.
 3. Labels, fields and buttons in a form share start edges and one row height; a row's controls

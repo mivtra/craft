@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RootNamespace>StarterApp</RootNamespace>
+    <AssemblyName>StarterApp</AssemblyName>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationIcon>Assets\App.ico</ApplicationIcon>
+    <Version>1.0.0</Version>
+    <Company>Developer</Company>
+    <Product>StarterApp</Product>
+    <Copyright>© 2026</Copyright>
+    <NeutralLanguage>ar</NeutralLanguage>
+    <SatelliteResourceLanguages>ar;en</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The shared visual identity (Spectrum dark + light + high contrast) [DS-1] -->
+    <ProjectReference Include="..\Spectrum.Ui\Spectrum.Ui.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="ClosedXML" Version="0.105.0" />
+    <PackageReference Include="QuestPDF" Version="2026.7.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Fonts are embedded in the assembly: Cairo (SIL OFL) and Font Awesome Free solid (SIL OFL). -->
+    <Resource Include="Assets\Fonts\*.ttf" />
+    <Resource Include="Assets\Fonts\*.otf" />
+    <!-- Also a resource, so windows can show it through a pack URI -->
+    <Resource Include="Assets\App.ico" />
+  </ItemGroup>
+
+  <!-- Publish policy: win-x64, self-contained folder, ReadyToRun, no trimming. Imported last on
+       purpose — it derives the publish folder from AssemblyName above. -->
+  <Import Project="$(BuildRoot)Publish.props" />
+
+</Project>

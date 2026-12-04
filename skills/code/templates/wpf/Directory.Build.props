@@ -1,0 +1,10 @@
+<Project>
+  <!-- Repository root. Self-contained: the theme library (src/Spectrum.Ui) and the build policy
+       (build/*.props) live inside this repository, so it builds on any machine with only the
+       .NET SDK — no sibling repository is needed. -->
+  <PropertyGroup>
+    <ProjectRoot>$(MSBuildThisFileDirectory)</ProjectRoot>
+    <BuildRoot>$(MSBuildThisFileDirectory)build\</BuildRoot>
+  </PropertyGroup>
+  <Import Project="$(BuildRoot)Common.props" />
+</Project>

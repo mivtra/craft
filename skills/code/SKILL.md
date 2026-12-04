@@ -94,6 +94,7 @@ own screens, not rebuilding the shell. Copy, then rename — never edit the star
 |---|---|---|
 | WPF | `templates/wpf` — shell, both themes (instant switch), both languages, in-window dialogs, list screen, settings, backups, About, printing (PDF = printer = preview), Excel/PDF/print per page, publish script, installer | `.\tools\new-product.ps1 -Name <Name> -Destination <folder>` |
 | Web (PHP) | `templates/web` — installer, split sign-in [DS-15], users, roles × permissions, settings (identity, contact, social links, logo), backups, About, list screen with search/Excel/print, both themes and languages, 12 test files | copy the folder; local run: `php -S localhost:8770 -t public tests/dev/router.php` (SQLite, no MySQL needed) |
+| LAN server (ASP.NET Core) | `templates/lan` — one installer puts PostgreSQL 16 and the web server on a company PC as Windows services, tray Server Manager (status, backups, QR for phones), split sign-in [DS-15], users, roles × permissions, password policy, audit trail with hash chain, settings (identity, contact, social links, logo, print paper), backups, About, list screen with search/sort/print/PDF/CSV, both themes and languages, domain + setup + integration tests | copy the folder; local run: `tools\dev-db.ps1 init -PgBin <pg16>\bin` then `dotnet run --project src/StarterLan.Web` |
 
 1. Read the starter's `README.md` first: what is ready, the rename steps, how to verify.
 2. Replace the sample entity (`Items` / `products`) with the product's own; keep its structure

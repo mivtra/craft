@@ -1,5 +1,15 @@
 # Changelog — Mivtra Craft
 
+## 1.2.0
+
+- **LAN starter** `lan` (Pro) in `code/templates/`: an ASP.NET Core (.NET 10) server product for
+  a company network. One installer puts PostgreSQL 16 and the web server on a company PC as
+  Windows services; a tray Server Manager sets them up, shows their status, backs up and shows a
+  QR code for phones. Split sign-in screen, users, roles × permissions, password policy, an audit
+  trail with a hash chain the database itself protects, settings (identity, contact, social
+  links, logo, print paper), backups, About, a sample list screen with search, sort, print, PDF
+  and CSV, both themes and languages, and domain, setup and integration tests.
+
 ## 1.1.0
 
 - **Bundled starters** in `code/templates/`: every new product starts from a complete, running

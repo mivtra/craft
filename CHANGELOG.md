@@ -1,5 +1,19 @@
 # Changelog — Mivtra Craft
 
+## 1.3.1
+
+- `studio`: videos speak.
+  - Voiceover is the default for every animated post and short video, TikTok included. No
+    platform is assumed to want a silent video; silent only on explicit request.
+  - A still end card for the last 3–4 s carries the call to action and the download or purchase
+    links the brief names, read out by the voice.
+  - Voice scripts are checked before generation: common, familiar words, a clear order (hook,
+    idea, proof, call), and a full grammar and language review of the written version.
+  - The spoken version never contains ta marbuta (ة): a silent h at a pause, an open t in a
+    construct. Count must be zero before generating.
+  - The first frame is the cover when the publishing tool sends none, so the first scene shows
+    in full from 0 s.
+
 ## 1.3.0
 
 - `studio`: posts are designed, not stacked.

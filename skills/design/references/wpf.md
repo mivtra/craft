@@ -88,6 +88,15 @@ then B inside; a full-window overlay `Grid` on top hosts the in-window dialogs
 (`SheetHost.Attach(overlay, content…)`) [DS-17]. Write the start side as `Left`; `DockPanel.Dock="Left"` lands on the right in Arabic.
 Reference skeletons: `{Brand}.Ui.Probe/WorkspaceWindow.xaml`, `FormWindow.xaml`.
 
+## Effects and image blocks [DS-18] [DS-19]
+
+Light touches only, each its own planned change rendered in the Probe first. Allowed: the group
+hue tiles that exist, and an image header — a `Grid` with an `Image` (`Stretch="UniformToFill"`,
+decorative, `IsHitTestVisible="False"`) under a `Border` whose background is a
+`LinearGradientBrush` from `BgBase` at the text side to transparent, the same idea as the web
+`--scrim-side`. The picture is a bundled resource, one per theme. Not allowed: glass (WPF blur
+effects are software-rendered and slow), 3D, tilt, sound.
+
 ## Deviations from Spectrum 2 (measured, do not revert)
 
 Small controls 28 not 24 (Cairo line box) · 1px border on every field · field border gray-500

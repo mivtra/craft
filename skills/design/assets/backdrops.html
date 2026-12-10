@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Block backdrops — generator</title>
+<style>
+  /* A tool page, not a product screen: plain on purpose. */
+  body { margin: 0; font: 15px/1.6 system-ui, sans-serif; background: #0b1020; color: #e5e7eb; }
+  main { max-width: 1200px; margin: 0 auto; padding: 24px; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  p { margin: 0 0 16px; color: #94a3b8; }
+  form { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin-bottom: 20px; }
+  label { display: grid; gap: 4px; font-size: 13px; color: #94a3b8; }
+  input, select, button { font: inherit; padding: 8px 10px; border-radius: 8px; border: 1px solid #334155; background: #111a2b; color: inherit; }
+  button { cursor: pointer; background: #2f5fd0; border-color: #2f5fd0; color: #fff; font-weight: 700; }
+  canvas { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid #1f2a3d; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Block backdrops</h1>
+  <p>Abstract backgrounds for media blocks, drawn from the product's hues — no third-party image, no licence to track.
+     Pick a style, a theme and the hues of <code>tokens.css</code>, then download a WebP. The design skill names the set every product ships.</p>
+  <form id="f">
+    <label>Style <select name="style"><option>city</option><option>grid</option><option>orbit</option><option>aurora</option><option>waves</option></select></label>
+    <label>Theme <select name="theme"><option>dark</option><option>light</option></select></label>
+    <label>Accent <select name="accent"><option value="0">hue 1</option><option value="1">hue 2</option><option value="2">hue 3</option><option value="3">hue 4</option></select></label>
+    <label>Width <input name="w" type="number" value="960" min="320" max="2400"></label>
+    <label>Height <input name="h" type="number" value="540" min="200" max="1600"></label>
+    <label>Seed <input name="seed" type="number" value="7"></label>
+    <label>Hues (dark) <input name="dark" value="#f59e0b,#22d3ee,#a78bfa,#34d399"></label>
+    <label>Hues (light) <input name="light" value="#d97706,#0891b2,#7c3aed,#059669"></label>
+    <button type="button" id="dl">Download WebP</button>
+  </form>
+  <canvas id="c"></canvas>
+</main>
+<script>
+'use strict';
+/*
+ * Renders one backdrop into a canvas. Deterministic: the same options and seed give the same
+ * picture, so a product can re-render its set after changing its hues.
+ * window.renderBackdrop(options) → data URL (used by automated exports too).
+ */
+(function () {
+  function rng(seed) {
+    var s = (seed >>> 0) || 1;
+    return function () { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; };
+  }
+  function rgb(hex) { var n = parseInt(hex.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+  function rgba(hex, a) { var c = rgb(hex); return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
+  function mix(a, b, t) { var x = rgb(a), y = rgb(b); return '#' + [0, 1, 2].map(function (i) { return Math.round(x[i] + (y[i] - x[i]) * t).toString(16).padStart(2, '0'); }).join(''); }
+
+  function glow(ctx, x, y, r, color, a) {
+    var g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, rgba(color, a)); g.addColorStop(1, rgba(color, 0));
+    ctx.fillStyle = g; ctx.fillRect(x - r, y - r, r * 2, r * 2);
+  }
+
+  function base(ctx, w, h, P) {
+    var g = ctx.createLinearGradient(0, 0, 0, h);
+    g.addColorStop(0, P.top); g.addColorStop(1, P.bottom);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+  }
+
+  function stars(ctx, w, h, R, P, count, maxY) {
+    if (!P.dark) { return; }
+    for (var i = 0; i < count; i++) {
+      var x = R() * w, y = R() * h * maxY, s = R() * 1.4 + .3;
+      ctx.fillStyle = 'rgba(255,255,255,' + (R() * .55 + .1).toFixed(2) + ')';
+      ctx.fillRect(x, y, s, s);
+    }
+  }
+
+  function bokeh(ctx, w, h, R, P, count) {
+    for (var i = 0; i < count; i++) {
+      var hue = P.hues[Math.floor(R() * 4)];
+      glow(ctx, R() * w, h * (.35 + R() * .6), 10 + R() * 46, hue, P.dark ? .18 + R() * .22 : .10 + R() * .12);
+    }
+  }
+
+  var styles = {
+    city: function (ctx, w, h, R, P) {
+      base(ctx, w, h, P);
+      stars(ctx, w, h, R, P, Math.round(w * h / 5000), .55);
+      glow(ctx, w * .72, h * .78, h * .9, P.accent, P.dark ? .38 : .22);
+      glow(ctx, w * .25, h * .85, h * .7, P.hues[2], P.dark ? .26 : .14);
+      var layers = [
+        { y: .74, min: .14, max: .36, tone: P.dark ? mix(P.bottom, P.hues[1], .22) : mix(P.bottom, P.hues[1], .08), win: .10, alpha: .55 },
+        { y: .86, min: .16, max: .44, tone: P.dark ? mix(P.bottom, '#000000', .25) : mix(P.bottom, P.hues[1], .14), win: .16, alpha: .8 },
+        { y: .98, min: .12, max: .40, tone: P.dark ? mix(P.bottom, '#000000', .55) : mix(P.bottom, P.hues[1], .22), win: .22, alpha: 1 }
+      ];
+      layers.forEach(function (L) {
+        var x = -20;
+        while (x < w + 20) {
+          var bw = 26 + R() * 70, bh = h * (L.min + R() * (L.max - L.min)), top = h * L.y - bh;
+          ctx.globalAlpha = L.alpha; ctx.fillStyle = L.tone; ctx.fillRect(x, top, bw, h - top);
+          ctx.globalAlpha = 1;
+          for (var wy = top + 8; wy < h * L.y - 6; wy += 9) {
+            for (var wx = x + 5; wx < x + bw - 6; wx += 8) {
+              if (R() < L.win) {
+                var c = R() < .6 ? P.hues[0] : P.hues[1 + Math.floor(R() * 3)];
+                ctx.fillStyle = rgba(P.dark ? c : '#ffffff', P.dark ? .35 + R() * .5 : .55 + R() * .4);
+                ctx.fillRect(wx, wy, 3, 4);
+              }
+            }
+          }
+          x += bw + 2 + R() * 6;
+        }
+      });
+      var fog = ctx.createLinearGradient(0, h * .7, 0, h);
+      fog.addColorStop(0, rgba(P.bottom, 0)); fog.addColorStop(1, rgba(P.bottom, P.dark ? .85 : .7));
+      ctx.fillStyle = fog; ctx.fillRect(0, h * .7, w, h * .3);
+      ctx.globalCompositeOperation = P.dark ? 'lighter' : 'source-over';
+      bokeh(ctx, w, h, R, P, 26);
+      ctx.globalCompositeOperation = 'source-over';
+    },
+
+    grid: function (ctx, w, h, R, P) {
+      base(ctx, w, h, P);
+      stars(ctx, w, h, R, P, Math.round(w * h / 7000), .5);
+      var hy = h * .56, vx = w * .68;
+      glow(ctx, vx, hy, h * .55, P.accent, P.dark ? .55 : .30);
+      glow(ctx, vx, hy, h * .18, P.dark ? '#ffffff' : P.accent, P.dark ? .25 : .18);
+      ctx.lineWidth = 1;
+      for (var i = -26; i <= 26; i++) {
+        var gx = vx + i * w * .09;
+        var grad = ctx.createLinearGradient(0, hy, 0, h);
+        grad.addColorStop(0, rgba(P.accent, P.dark ? .18 : .12)); grad.addColorStop(1, rgba(P.accent, P.dark ? .6 : .45));
+        ctx.strokeStyle = grad;
+        ctx.beginPath(); ctx.moveTo(vx, hy); ctx.lineTo(gx + (gx - vx) * 3, h * 1.6); ctx.stroke();
+      }
+      for (var k = 1; k < 22; k++) {
+        var t = Math.pow(k / 22, 2.2), y = hy + (h - hy) * t;
+        ctx.strokeStyle = rgba(P.accent, (P.dark ? .08 : .07) + t * (P.dark ? .45 : .35));
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+      }
+      ctx.strokeStyle = rgba(P.accent, P.dark ? .9 : .6); ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(0, hy); ctx.lineTo(w, hy); ctx.stroke();
+      ctx.globalCompositeOperation = P.dark ? 'lighter' : 'source-over';
+      for (var p = 0; p < 90; p++) { glow(ctx, R() * w, R() * hy, 2 + R() * 5, P.hues[Math.floor(R() * 4)], P.dark ? .6 : .35); }
+      ctx.globalCompositeOperation = 'source-over';
+    },
+
+    orbit: function (ctx, w, h, R, P) {
+      base(ctx, w, h, P);
+      stars(ctx, w, h, R, P, Math.round(w * h / 6000), 1);
+      var cx = w * .72, cy = h * .52;
+      glow(ctx, cx, cy, h * .75, P.accent, P.dark ? .34 : .20);
+      var nodes = [];
+      for (var r = 0; r < 6; r++) {
+        var rx = h * (.16 + r * .12), ry = rx * .42, rot = -.35 + r * .07;
+        ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot);
+        ctx.strokeStyle = rgba(r % 2 ? P.accent : P.hues[(P.index + 2) % 4], P.dark ? .45 - r * .04 : .40 - r * .04);
+        ctx.lineWidth = r === 0 ? 2 : 1;
+        ctx.beginPath(); ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2); ctx.stroke();
+        for (var n = 0; n < 3 + r; n++) {
+          var a = R() * Math.PI * 2;
+          var px = Math.cos(a) * rx, py = Math.sin(a) * ry;
+          nodes.push([cx + px * Math.cos(rot) - py * Math.sin(rot), cy + px * Math.sin(rot) + py * Math.cos(rot)]);
+        }
+        ctx.restore();
+      }
+      ctx.lineWidth = 1;
+      nodes.forEach(function (p, i) {
+        var q = nodes[(i * 7 + 3) % nodes.length];
+        ctx.strokeStyle = rgba(P.accent, P.dark ? .14 : .12);
+        ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); ctx.stroke();
+      });
+      ctx.globalCompositeOperation = P.dark ? 'lighter' : 'source-over';
+      nodes.forEach(function (p) {
+        glow(ctx, p[0], p[1], 14 + R() * 10, P.hues[Math.floor(R() * 4)], P.dark ? .55 : .35);
+        ctx.fillStyle = P.dark ? 'rgba(255,255,255,.9)' : rgba(P.accent, .9);
+        ctx.beginPath(); ctx.arc(p[0], p[1], 1.8, 0, Math.PI * 2); ctx.fill();
+      });
+      glow(ctx, cx, cy, 34, P.dark ? '#ffffff' : P.accent, P.dark ? .55 : .35);
+      ctx.globalCompositeOperation = 'source-over';
+    },
+
+    aurora: function (ctx, w, h, R, P) {
+      base(ctx, w, h, P);
+      stars(ctx, w, h, R, P, Math.round(w * h / 4500), .9);
+      ctx.globalCompositeOperation = P.dark ? 'lighter' : 'source-over';
+      for (var i = 0; i < 7; i++) {
+        var hueA = P.hues[(P.index + i) % 4], hueB = P.hues[(P.index + i + 1) % 4];
+        var y0 = h * (.25 + R() * .45), amp = h * (.08 + R() * .14), freq = 1 + R() * 1.6, ph = R() * 6;
+        var grad = ctx.createLinearGradient(0, 0, w, 0);
+        grad.addColorStop(0, rgba(hueA, 0));
+        grad.addColorStop(.35, rgba(hueA, P.dark ? .22 : .14));
+        grad.addColorStop(.75, rgba(hueB, P.dark ? .28 : .16));
+        grad.addColorStop(1, rgba(hueB, 0));
+        ctx.strokeStyle = grad; ctx.lineCap = 'round';
+        for (var band = 0; band < 3; band++) {
+          ctx.lineWidth = (60 - band * 22) * (h / 540);
+          ctx.globalAlpha = band === 0 ? .35 : band === 1 ? .55 : .9;
+          ctx.beginPath();
+          for (var x = -20; x <= w + 20; x += 8) {
+            var y = y0 + Math.sin(x / w * Math.PI * freq + ph) * amp + Math.sin(x / w * 9 + ph) * amp * .12;
+            if (x === -20) { ctx.moveTo(x, y); } else { ctx.lineTo(x, y); }
+          }
+          ctx.stroke();
+        }
+      }
+      ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+    },
+
+    waves: function (ctx, w, h, R, P) {
+      base(ctx, w, h, P);
+      stars(ctx, w, h, R, P, Math.round(w * h / 8000), .5);
+      glow(ctx, w * .7, h * .6, h * .8, P.accent, P.dark ? .30 : .18);
+      var cols = 18, bw = w / cols;
+      for (var b = 0; b < cols; b++) {
+        var bh = h * (.12 + Math.pow(R(), 1.4) * .42) * (.6 + b / cols * .6);
+        var g = ctx.createLinearGradient(0, h - bh, 0, h);
+        g.addColorStop(0, rgba(P.accent, P.dark ? .30 : .22)); g.addColorStop(1, rgba(P.accent, 0));
+        ctx.fillStyle = g; ctx.fillRect(b * bw + bw * .2, h - bh, bw * .6, bh);
+      }
+      ctx.globalCompositeOperation = P.dark ? 'lighter' : 'source-over';
+      for (var i = 0; i < 34; i++) {
+        var t = i / 34, grad = ctx.createLinearGradient(0, 0, w, 0);
+        grad.addColorStop(0, rgba(P.hues[(P.index + 1) % 4], 0));
+        grad.addColorStop(.5, rgba(P.accent, (P.dark ? .10 : .08) + t * (P.dark ? .45 : .35)));
+        grad.addColorStop(1, rgba(P.hues[(P.index + 2) % 4], .05 + t * .25));
+        ctx.strokeStyle = grad; ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        for (var x = 0; x <= w; x += 6) {
+          var y = h * (.30 + t * .32) + Math.sin(x / w * Math.PI * 2.2 + t * 2.6) * h * (.10 - t * .05) + Math.cos(x / w * 7 + t * 4) * h * .015;
+          if (x === 0) { ctx.moveTo(x, y); } else { ctx.lineTo(x, y); }
+        }
+        ctx.stroke();
+      }
+      ctx.globalCompositeOperation = 'source-over';
+    }
+  };
+
+  window.renderBackdrop = function (o) {
+    var canvas = o.canvas || document.getElementById('c');
+    var w = canvas.width = o.w, h = canvas.height = o.h;
+    var ctx = canvas.getContext('2d');
+    var dark = o.theme !== 'light';
+    var hues = (dark ? o.dark : o.light).split(',').map(function (s) { return s.trim(); });
+    var index = Number(o.accent) || 0;
+    var P = {
+      dark: dark, hues: hues, index: index, accent: hues[index],
+      top: dark ? '#05070e' : '#f4f7fc',
+      bottom: dark ? '#0a1222' : '#dde6f3'
+    };
+    styles[o.style](ctx, w, h, rng(Number(o.seed) || 7), P);
+    return canvas.toDataURL('image/webp', .82);
+  };
+
+  var form = document.getElementById('f');
+  function options() { var d = new FormData(form), o = {}; d.forEach(function (v, k) { o[k] = String(v); }); o.w = Number(o.w); o.h = Number(o.h); return o; }
+  function draw() { window.renderBackdrop(options()); }
+  form.addEventListener('input', draw);
+  document.getElementById('dl').addEventListener('click', function () {
+    var o = options(), a = document.createElement('a');
+    a.href = window.renderBackdrop(o);
+    a.download = o.style + '-' + o.theme + '.webp';
+    a.click();
+  });
+  draw();
+})();
+</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 ---
 name: "design"
-description: "Visual design authority for every {Brand} product — web (PHP / ASP.NET) and C# WPF. One identity modelled on the Craft web identity (`kit-web`): Cairo font, light AND dark themes, Arabic AND English with RTL/LTR, collapsible icon sidebar, the split sign-in screen (logo, contact and social links from Settings), the compact About window, strict alignment, soft motion, strict responsive fit. Use for ANY screen, page, window, form, table, dialog, theme, XAML, CSS, color, size, icon, layout, animation or style work — even when the request sounds purely functional (\"add a suppliers screen\"). Part of the code · product · design set."
+description: "Visual design authority for every {Brand} product — web (PHP / ASP.NET) and C# WPF. One identity modelled on the Craft web identity (`kit-web`): Cairo font, light AND dark themes, Arabic AND English with RTL/LTR, collapsible icon sidebar, the split sign-in screen (logo, contact and social links from Settings), the compact About window, strict alignment, soft motion, the effects layer (glass, spectral hues, 3D dashboard scene, image blocks with backdrops), strict responsive fit. Use for ANY screen, page, window, form, table, dialog, theme, XAML, CSS, color, size, icon, layout, animation, effect, background image or style work — even when the request sounds purely functional (\"add a suppliers screen\"). Part of the code · product · design set."
 ---
 
 # Design — how every {Brand} product looks
@@ -17,6 +17,8 @@ in one line). Design never loads the other two.
 | `references/wpf.md` | Any XAML: the `Shared` theme, style keys, height grid, startup order, traps |
 | `references/wpf-traps.md` | A WPF render looks wrong and the cause is not obvious |
 | `references/ui-structure.md` | Menus, status bar, context actions, localization, accessibility — tags `[UI-n]` |
+| `references/effects.md` | Effects, glass, spectral hues, the 3D scene, image blocks — [DS-18] [DS-19] in detail |
+| `assets/backdrops.html` | Generating a backdrop image for a block (open it in a browser) [DS-19] |
 
 ## [DS-0] Owner decisions — fixed
 
@@ -29,7 +31,9 @@ in one line). Design never loads the other two.
 4. **Cairo**, embedded/self-hosted, the only typeface; sizes from the platform ramp; never a setting.
 5. **Alignment is a first-class rule** [DS-16].
 6. **Delight, not decoration («دلع»)**: soft visible motion and finished details on every
-   screen [DS-6] — the product must feel made with care, never a bare admin template.
+   screen [DS-6] — the product must feel made with care, never a bare admin template. Depth,
+   light and colour come from the effects layer [DS-18] and image blocks [DS-19], always over
+   the identity, never instead of it.
 7. **Color = identity, state = shape**; on a collision the state gives up its color.
 8. **One primary button per view or dialog.**
 9. **Original identity only**; no third-party logos or trade dress.
@@ -59,6 +63,14 @@ A WPF token change is a `Shared` change: render in `{Brand}.Ui.Probe`, then buil
 | Accent | `--primary` · `-hover` · `-soft` | `Accent` · `AccentHover` · `Selection` |
 | On accent | `--text-on-primary` | `OnAccent` |
 | States | `--success` `--warning` `--danger` `--info` (+`-soft`, `-border`) | `Positive` `Notice` `Negative` `Informative` |
+| Identity hues [DS-4] #1 | `--hue-1…4` (+`-soft`) · sidebar `--sidebar-hue-1…4` | `HueBlue` … `HueSlate`, `HueTile` |
+| Accent line | `--spectrum` | — |
+| Glass surface [DS-18] | `--glass` `--glass-strong` `--glass-border` `--glass-edge` `--glass-blur` | — (web only) |
+| Page backdrop | `--page-mesh` · `--vignette` | — |
+| Pointer light · scan | `--spot` · `--scan-line` | — |
+| Image veil [DS-19] | `--scrim-block` `--scrim-side` `--media-opacity` | a `Border` over an `ImageBrush` |
+| 3D scene | `--scene-grid` `--scene-ink` (+ the four hues) | — |
+| Deep shadow (lift, dialogs) | `--shadow-lg` | — |
 
 A new color = a role first, then a value in **both** themes (WPF: also a High Contrast role).
 
@@ -69,21 +81,30 @@ law:** a fixed height holding text ≥ `1.874 × font size` + borders.
 
 ## [DS-4] App shell — every product with more than one screen
 
-1. **Sidebar** at the start edge, **full height**: brand mark + name + company (the logo links
-   to the dashboard) · icon + label items · collapsible groups, one open at a time, a badge
-   stays visible on a closed group · active item = accent icon tile + start-edge marker ·
-   **collapse button** → icon rail with tooltips; state saved and applied before first paint.
+1. **Sidebar** at the start edge, **full height — a fixed rule**: it
+   spans the screen from top to bottom at every scroll position, and its column runs the whole
+   length of the page however long (web: `position: fixed; inset-block: 0` plus the same colour
+   painted on `.shell::before`; WPF: it stretches down its grid row to the bottom edge, never a
+   fixed height). Its width moves only when the user collapses it, never on a window resize.
+   Brand mark + name + company (the logo links to the dashboard) · icon + label items ·
+   collapsible groups, one open at a time, a badge stays visible on a closed group · active
+   item = accent icon tile + start-edge marker · **collapse button** → icon rail with tooltips;
+   state saved and applied before first paint.
    - **Group colors for identification** are allowed: each sidebar group may
      carry one hue, shown in its icon tile and active marker, and carried into the page header
      tile [DS-4.5] and the dialog header tile [DS-17] of every screen in that group. A hue is
      identity only, never a state [DS-0] #7; with no hue the accent is used. WPF values: `kit-wpf`
      `Themes/AppStyles.xaml` (`HueBlue` … `HueSlate`, `HueTile`) until they move to `Shared`;
-     web: no hue tokens yet, ask the owner before adding them.
+     web: `--hue-1…4` in `tokens.css` (amber · cyan · violet · emerald, deeper tones in light);
+     a group carries `data-hue="n"`, its pages, metric cards and dashboard block `.hue-n`, and
+     its 3D node the same hue [DS-18] #2.
    - WPF accordion: the items of a collapsed `Expander` are outside the visual tree, so
      `RadioButton.GroupName` does **not** uncheck them. When navigation selects an item from
      outside the sidebar (dashboard, badge, theme rebuild), uncheck every other item by hand,
      check the target, then expand its group (wpf.md trap 16).
-2. **Top bar**: search · language (other language written in itself) · theme (sun/moon) · user.
+2. **Top bar**: search · language (other language written in itself) · theme (sun/moon) ·
+   effects level and sound (web, icon buttons with tooltips [DS-18]) · user. Below 1024 px the
+   user's name hides behind the avatar so the bar stays one row.
    WPF: the **menu bar (File · Tools · Help …) stays** above it [UI-28]; never replace it with
    icons. No permanent export or backup icons in the top bar: export lives in each page
    header [DS-4.5], backup in Settings [PRD-5].
@@ -91,7 +112,7 @@ law:** a fixed height holding text ≥ `1.874 × font size` + borders.
    destinations + more.
 4. **Tabs fold**: overflow goes into a "more" menu; never a second row, never sideways scroll.
 5. **Page title** = section icon in a soft-accent tile (or its group hue) + name, identical on
-   every screen. **Every page that shows a table has an `Excel` and a `PDF` button in its
+   every screen; the dashboard may open with a hero image block instead [DS-19] #8. **Every page that shows a table has an `Excel` and a `PDF` button in its
    header**, at the end of the title row before the page actions; they export what the table
    shows (current filter). Pages without a table have none.
 6. Bars and rails span the full window edge to edge; nothing floats short of its container.
@@ -123,6 +144,8 @@ No message boxes for validation.
 5. WPF: what `Shared` ships (popup fade, state transitions), plus the in-window dialog motion
    [DS-17] and the theme fade [DS-7.2]; no other per-product storyboards.
 6. Focus ring always visible on keyboard focus: accent, 2px. Disabled = muted fill + text.
+7. The effects layer adds its own moves under the same laws — pointer light, tilt, dive, one
+   scan, count-up, the live beam [DS-18] #5 — and `prefers-reduced-motion` stops them too.
 
 ## [DS-7] Themes — mechanics
 
@@ -207,13 +230,19 @@ a centered in-window card [DS-17] with the layout of `Shared` `{Brand}.Ui.Views.
 3. **Fail on:** literal color/size outside the token file · second primary button · icon-only
    control without tooltip · text clipped or overlapping an icon · horizontal page scroll · an
    input with `dir` · a one-theme token · a hover/selected state unreadable in either theme ·
-   anything in [DS-16] misaligned · icons in an icon + label column not on one vertical line · a bar or rail short of full height/width · a password field
+   anything in [DS-16] misaligned · icons in an icon + label column not on one vertical line · a bar or rail short of full height/width — the sidebar shorter than the screen or the page, or narrower than its width, in any capture · a password field
    without the eye · a screen not checked in both themes and languages · a popup window opened
    after the main window exists [DS-17] · a theme change that needs a restart · an export or
    backup icon in the top bar · a table page without Excel/PDF in its header · a multi-line
-   field narrower than its form.
+   field narrower than its form · a literal color in `effects.css` · text over an image without
+   its scrim, or unreadable in either theme · a hotlinked or unlicensed image · a hue used as a
+   state · more than one holo border on a page · an effect still moving at `off` or under
+   reduced motion · the 3D scene on a form, table or report page · sound on before the user
+   turned it on.
 4. What cannot be captured (hover, focus ring, open dropdown, motion) is checked by hand or
    reported `⚠ لم يُتحقق` with the reason.
+5. Pages with effects: also check at each level (`full`, `soft`, `off`) and with reduced motion
+   once; headless browsers draw WebGL slowly, so judge the scene's look, not its frame rate.
 
 ## [DS-14] Responsive fit — strict
 
@@ -299,3 +328,71 @@ window [DS-17].
    the `DialogShell` style in `Themes/AppStyles.xaml`. Keep the shell's shadow on a sibling
    Border, not on the border that holds the text (wpf.md trap 7).
 6. Web: dialogs are already in-page (`web.md`); this rule changes nothing there.
+
+## [DS-18] Effects layer and spectral hues
+
+The "command centre" feel — depth, light and colour — over the identity, never instead of it.
+Built ready in the web starter (`code/templates/web`, Pro edition: `effects.css`, `effects.js`,
+`scene.js`, enforced by `tests/EffectsTest.php`); tokens, classes and traps in `references/effects.md`.
+
+1. **Three levels** on `<html data-fx>`: `full` (everything) · `soft` (glass, hues, pointer
+   light; no tilt, no dive, no 3D) · `off` (flat surfaces, the identity as before). Chosen before
+   first paint from the device's saved choice, else from the device (touch, low memory or data
+   saver → `soft`). A top-bar button cycles them and saves per device, not per account.
+   `prefers-reduced-motion` keeps the look and stops every movement and the 3D scene;
+   `prefers-reduced-transparency` drops the glass.
+2. **Four spectral hues** (`--hue-1…4`) are **identities** [DS-4] #1: a sidebar group, its pages,
+   its metric cards, its dashboard block and its 3D node share one hue. Never a state [DS-0] #7:
+   states keep `--success` … `--info`. The spectrum gradient (`--spectrum`) is for thin accent
+   lines only (under the hero title, the top of a metric card, the holo border).
+3. **Glass**: cards and the top bar turn translucent over the page backdrop (`--page-mesh`, plus
+   `--vignette` in dark) with a light top edge. The dark theme is deeper (`--bg` near black) so
+   light reads; contrast is checked on the glass in both themes.
+4. **Light follows the hand** (real pointer only): a soft spotlight on cards (`.fx-spot`); a 3°
+   tilt with a 4 px lift on clickable cards (`.fx-tilt`, `full` only). Only the card under the
+   pointer moves; nothing moves under a finger.
+5. **Signature moves, rationed**: one holo border (`.fx-holo`) per page, on its hero · a scan
+   line passes **once** on arrival (`.fx-scan`) · the hero dives in from depth (`.fx-dive`,
+   `full`) · numbers count up once when seen (`data-count`; the server already wrote the final
+   value) · a flowing beam (`.fx-beam`) **only** on a live process (import, sync, backup
+   running) — the one loop allowed [DS-6] #3.
+6. **3D scene** (`scene.js`, plain WebGL, no library): skyline, rings, four nodes in the four
+   hues joined by energy curves, drifting dust. Only on the dashboard or a display/wall page
+   (`'scene' => true`), only at `full` without reduced motion; loaded after the page settles;
+   paused while hidden; lowers its own quality on slow frames; mirrored in RTL; colours from
+   tokens. Pointing at a dashboard block lights its node (`data-anchor`). Never on a form,
+   table or report page.
+7. **Sound** is off by default, turned on per device from the top bar, synthesized (no audio
+   files), and plays only in answer to a click — never on load.
+8. **Budgets**: keyframes move `transform` and `opacity` only; one frame of work per pointer
+   move; no library, no CDN; each image ≤ 80 KB; everything still works at `off` and without JS.
+   Print drops the stage, the images, the scrims and the glass.
+9. **WPF**: light touches only, each as its own planned change — hue tiles (already there) and
+   an image header (`ImageBrush` under a scrim `Border` with the same opacities). No glass, no
+   3D, no tilt, no sound.
+
+## [DS-19] Image blocks
+
+Blocks — the dashboard hero, section cards, empty states, previews — may carry a picture behind
+their content.
+
+1. **Source, in this order**: the owner's own picture uploaded in Settings (the cover, tab
+   «الهوية والتواصل»: wide, ≥ 1600×640, no text in it) → the bundled backdrops
+   (`code/templates/web/public/assets/img/blocks/`, one file per theme) or new ones made with
+   `assets/backdrops.html` (city · grid · orbit · aurora · waves, in the four hues) → licensed
+   stock **downloaded into the product**, its licence noted in the repository. Never hotlinked,
+   never another product's screenshot, no logos, no people's faces unless the owner supplies them.
+2. **A scrim is mandatory** (`.media__scrim`): `--scrim-block` rises from the bottom of a card,
+   `--scrim-side` runs from the text side of a wide hero and turns with the direction. Text over
+   a picture passes contrast in both themes; the picture never carries information.
+3. `<img alt="">` (decorative) with `width` and `height`, `decoding="async"`, `loading="lazy"`
+   below the fold, `fetchpriority="high"` on the hero. WebP ≤ 80 KB: hero 1600×640, tiles 960×540.
+4. One file per theme for bundled backdrops (`block_image('tile-2')` picks it); the owner's cover
+   serves both themes and the scrim adapts.
+5. In RTL only abstract pictures mirror (`.media__img--mirror`); never a photo, text or logo.
+6. A missing picture leaves a complete block in its hue tint; layout never waits for the image.
+7. Section blocks: `.media-grid` 4 → 2 → 1 columns [DS-14], equal heights, title with its icon in
+   the hue tile, one line of text, a footer with the count and an «open» link with a directional
+   arrow. A block shows only to users who may open its section.
+8. **The dashboard hero** (optional, replaces the page-title row): eyebrow · greeting 28 Bold ·
+   spectrum line · one-line lead · the one primary action [DS-0] #8 · two live chips.

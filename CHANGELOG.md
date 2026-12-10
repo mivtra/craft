@@ -1,5 +1,24 @@
 # Changelog — Mivtra Craft
 
+## 1.3.0
+
+- `design` [DS-18] new — **effects layer**: three levels (full · soft · off) chosen per device
+  before first paint, glass cards and top bar over a soft colour backdrop, four spectral identity
+  hues shared by a sidebar group and everything in it, pointer spotlight and tilt, a single scan
+  and a dive on arrival, numbers that count up once, a flowing beam for live processes only, a
+  3D scene for dashboards (plain WebGL, no library, loaded lazily, paused when hidden), and
+  synthesized click sounds that stay off until turned on. Reduced motion and reduced
+  transparency are honoured; print drops all of it.
+- `design` [DS-19] new — **image blocks**: pictures behind the dashboard hero and section cards
+  under a mandatory scrim that follows the theme and the reading direction; the owner's own
+  cover first, then bundled backdrops, then licensed stock downloaded into the product — never
+  hotlinked. `design/assets/backdrops.html` generates original backdrops (city, grid, orbit,
+  aurora, waves) for both themes.
+- `design`: a deeper dark theme, hue tokens for the web, the top bar gains the effects and sound
+  buttons, new fail checks in [DS-13], and `references/effects.md` with tokens, classes and traps.
+- Web starter (Pro): the effects layer, a dashboard with a hero and section blocks, a cover
+  picture upload in Settings, and a new `EffectsTest` (13 test files).
+
 ## 1.2.0
 
 - **LAN starter** `lan` (Pro) in `code/templates/`: an ASP.NET Core (.NET 10) server product for

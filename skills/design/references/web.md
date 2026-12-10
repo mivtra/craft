@@ -38,6 +38,9 @@ brand color if the owner asks for one.
 }
 ```
 
+Effects tokens (identity hues, glass, backdrop, scrims, 3D scene) and the deeper dark base the
+effects layer uses: `effects.md` § Tokens [DS-18].
+
 Shadows: `sm` and `md`, plus `--shadow-lg` for hover lift and dialogs when motion is on. Cairo is self-hosted as three `unicode-range` woff2 subsets (Arabic, Latin-ext,
 Latin), weight axis 400–900, `font-display: swap`, preloaded — never a CDN. Each `src` lists
 `local("Cairo")` first, then the bundled file, and the font files are copied into the product
@@ -63,7 +66,7 @@ Keyframes in `app.css`: `rise` (opacity + translateY 6px) for dialogs and page c
 
 Body 16 / line-height 1.6 · inputs 16 (stops iOS zoom) · buttons, nav 15 · table 15 · labels 14
 Bold · hints, meta 13 · badges, captions 12 · section/card title 16 Bold · page title 22 Bold ·
-login title 24 Bold · KPI value 28 Bold.
+login title 24 Bold · KPI value 28 Bold · dashboard hero title 28 Bold (800 allowed) [DS-19] #8.
 
 ## Components (class contract)
 
@@ -84,10 +87,11 @@ login title 24 Bold · KPI value 28 Bold.
 | `.page-title` | 22 Bold, 38px soft-accent icon tile |
 | `.empty` | centered icon + line + action |
 | `.sidebar` … `.sidebar-collapsed` | see [DS-4]; collapse class on `<html>` set by an inline head script before paint |
-| `.topbar` | sticky, `--surface`, bottom border, search grows, `.prefs` (language + theme) at end |
+| `.topbar` | sticky, `--surface` (glass with effects), bottom border, search grows, `.prefs` (language + theme), then effects level + sound [DS-18], then user; one row from 768 px |
 | `.tabbar` | phone only: fixed bottom grid of 5 icon+label links |
 | `.auth-page` `.auth-split` `.auth-main` `.auth-aside` `.auth-foot` | split sign-in screen and its page footer [DS-15] |
 | `.kv` | icon + label / value rows — About and license tab |
+| `.fx-*` `.hue-n` `.media*` `.hero*` `.media-grid` | effects and image blocks — contract in `effects.md` |
 
 ## Breakpoints
 
@@ -113,4 +117,13 @@ other language written in itself with its own `lang`/`dir`.
 6. `display:none` tabs/menus must still be reachable by keyboard when opened (`aria-expanded`).
 7. A hover/selected color written for one theme (dark fill on a light table) — use tokens only.
 8. A sidebar or bottom bar sized by content stops short — size by the viewport (`inset-block:0`).
+   A fixed sidebar still ends at the first screen in a full-page capture: paint its colour on
+   `.shell::before` (`inset-block:0`, `--sidebar-width`, `--sidebar-collapsed` when folded) so the
+   column runs the whole page. Locked by `ThemeLayoutTest`.
 9. Search and filter inputs flush against a card edge — the wrapper carries the padding.
+10. A new top-bar control wraps the bar onto a second row at 768 px — hide the user's name
+    below 1024 px first; never let the logout button sit alone on a row.
+11. Effects traps (glass and fixed children, the transparent body, masks, scrims): `effects.md` § Traps.
+12. A `transition: width` on the sidebar (or `margin-inline-start` on the main area) also runs on
+    every window resize, so a screenshot can catch the sidebar narrower than it is and its labels
+    wrapped. Animate only under `.sidebar-animating`, which the collapse button adds for 400 ms.

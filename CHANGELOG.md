@@ -2,6 +2,19 @@
 
 ## 1.3.0
 
+- `studio`: posts are designed, not stacked.
+  - Type scale at 1080 wide: headline 56–72 px in two lines at most; at most 30 words of text
+    covering at most 35% of the frame. The rest goes in the caption.
+  - Three layers in every post: a realistic photo, a gradient or light over the text area, and
+    one focal element (device screen, big number, before / after, the person). Flat colour with
+    stacked cards is banned, and templates vary across a series.
+  - The animated post is the default: a 6–10 s 4:5 MP4 with a staggered reveal (photo first,
+    then badge, headline word by word, focal element, points) and a still cover. A still image
+    only on explicit request.
+  - Safe margin 100 px at the sides and 110 px top and bottom, 40 px inside cards, measured on
+    every element.
+  - A quality gate of eight checks: one failed check means redesign, never delivery with a note.
+
 - `design` [DS-18] new — **effects layer**: three levels (full · soft · off) chosen per device
   before first paint, glass cards and top bar over a soft colour backdrop, four spectral identity
   hues shared by a sidebar group and everything in it, pointer spotlight and tilt, a single scan

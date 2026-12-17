@@ -72,6 +72,12 @@ window before the main window exists; after it, `DialogShell` on `DialogBase` (`
 `ToastPositive/Negative/Informative` · `Badge` (+ semantic) · `AppStatusBar`* · ProgressBar* ·
 Hyperlink* · layout `OptionsBar` `ToolRail` `PanelColumn` `PanelSplitter`.
 Not styled yet: Calendar, DatePicker — do not use until added to `Shared` and verified.
+Tables [DS-12] #5 [DS-16] #11: text columns take `HorizontalAlignment="Left"` on the cell text
+and `HorizontalContentAlignment="Left"` on their header (Left = the reading start under RTL);
+number, date and code columns take `Center` on both. Every cell and header gets `Padding="12,0"`.
+Status pills [DS-16] #1: one `StatusPill` style in the product's `AppStyles.xaml` with
+`Width="{DynamicResource StatusPillWidth}"` (widest label + 24, one value per language, set with
+the language), `Padding="12,0"`, centered text — never `Width="Auto"` per pill.
 `InputMultiline` spans the form's full width (`Grid.ColumnSpan` to the last column, no fixed
 `Width`) [DS-16.7].
 

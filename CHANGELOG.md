@@ -1,5 +1,17 @@
 # Changelog — Mivtra Craft
 
+## 1.3.2
+
+- `design`: tables align by what they hold.
+  - Text columns (header and cells) start at the reading start; number, date, amount and code
+    columns are centered. The header always follows its cells. This replaces the all-centered
+    rule.
+  - Status pills take one fixed width per product and language (the widest label plus padding),
+    never sized by their own text. WPF gets a `StatusPill` style with a `StatusPillWidth`
+    resource.
+  - At least 12 px on each side of every cell, header, pill and badge, on screen and in print.
+- `product`: printed tables follow the same alignment and padding [PRT-5].
+
 ## 1.3.1
 
 - `studio`: videos speak.

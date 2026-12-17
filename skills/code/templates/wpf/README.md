@@ -13,7 +13,7 @@ repository, no network call at build time beyond NuGet.
 | Dialogs | In-window only: side sheet for forms, centered card for confirm/About — no popup windows | [DS-17] |
 | List screen | Header with Excel · PDF · Print + primary action, search, table, empty state, row actions | [W7] |
 | Forms | Required marks, in-place validation under the field, focus on the first error, full-width notes | [DS-5] [DS-16] #7 |
-| Tables | Header centered, numbers/dates/amounts centered, text at the reading start, widths from content; **icon + label cells keep their icons on one vertical line** | [DS-12] #5–6 |
+| Tables | Header follows its cells: text at the reading start, numbers/dates/amounts/codes centered, widths from content; **icon + label cells keep their icons on one vertical line** | [DS-12] #5–6 |
 | Printing | One QuestPDF layout for PDF, preview and printer: logo, letterhead with content offsets, paper size, orientation, margins, footer text, page X of Y | [PRT-1] [PRT-2] |
 | Backup | Manual and automatic (daily / weekly), keep N, own folder | [PRD-3] |
 | Product layer | About card (developer first), single instance per data folder, daily log, settings with safe save, demo data on first run | [PRD-1] [PRD-4] |

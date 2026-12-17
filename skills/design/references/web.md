@@ -80,10 +80,10 @@ login title 24 Bold · KPI value 28 Bold · dashboard hero title 28 Bold (800 al
 | `.field__error` `.field__hint` | 13px danger / muted |
 | `.card` `.card__head` `.card__body` | `--surface`, 1px `--border`, `--r-card`, `--shadow-sm`; head padding 14 16 with bottom divider |
 | `.badge--{primary,success,warning,danger,muted}` | pill, 12 Bold, soft fill + strong text |
-| `.status-pill` | fixed width = widest status label (`em`, one value per language), centered; its indicator beside it in one partial reused everywhere [DS-16] |
+| `.status-pill` | fixed width = widest status label + 12px each side (`em`, one value per language, never `auto`), `padding-inline:12px`, centered text; its indicator beside it in one partial reused everywhere [DS-16] #1 #11 |
 | password field | always the `password_input` partial (lock + eye), in every form |
 | `.flash--{success,error,warning,info}` | soft fill + border + strong text, `--r-control` |
-| `.m-table` | header `--surface-2`, 500 weight muted, `text-align:start`; cells 12 14 with top border; row hover `--surface-2`; `<768px` becomes cards using `data-label` |
+| `.m-table` | header `--surface-2`, 500 weight muted; text columns `text-align:start`, number/date/code columns `.num` centered, header and cells alike [DS-12] #5; cells and headers `padding:12px 14px` (never less than 12 on each side) [DS-16] #11 with top border; row hover `--surface-2`; `<768px` becomes cards using `data-label` |
 | `.page-title` | 22 Bold, 38px soft-accent icon tile |
 | `.empty` | centered icon + line + action |
 | `.sidebar` … `.sidebar-collapsed` | see [DS-4]; collapse class on `<html>` set by an inline head script before paint |

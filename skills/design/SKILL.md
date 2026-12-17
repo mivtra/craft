@@ -209,9 +209,16 @@ a centered in-window card [DS-17] with the layout of `Shared` `{Brand}.Ui.Views.
 3. Displayed user text in lists may follow its first strong character; labels never do.
 4. Logical sides only (`inline-start`, `text-align:start`; WPF start = `Left`). Never branch a
    side per language.
-5. **Tables, on screen and printed, center every column — header and cells alike**: one rule for both languages, so a header never sits on one side while its
-   cells sit on the other. Long free text (notes, descriptions) is the only exception: it
-   starts at the reading start.
+5. **Tables, on screen and printed: each column aligns by what it holds, and its header
+   follows its cells**:
+   - **Text columns** (names, titles, descriptions, notes, addresses, any words): header and
+     cells start at the **reading start** — right in Arabic, left in English — through logical
+     sides only (web `text-align:start`; WPF `Left` under the window's `FlowDirection`).
+   - **Number columns** (counts, amounts, quantities, percentages, dates, times, codes and IDs):
+     header and cells **centered**.
+   - **Status and icon + label columns**: one centered block as in #6 and [DS-16] #1.
+   - A header never sits on one side while its cells sit on another; the same rule holds in
+     both languages, on screen, in exports and in print.
 6. **Icon + label cells (category, type, status with an icon) line their icons up in one
    vertical line**. Centering such a cell makes each icon drift with
    its label's length, which looks ragged. The cell's content is one block as wide as the
@@ -281,8 +288,10 @@ window [DS-17].
 
 ## [DS-16] Alignment and spacing — «المحاذاة من أهم القواعد»
 
-1. Things of one kind form one column: **status pills share one width** (the widest label, per
-   language) with centered text; table columns are centered [DS-12] #5; icons in an icon + label column form
+1. Things of one kind form one column: **status pills share one width** with centered text. The width is fixed once per product and
+   language from the widest status label plus the padding of #11, never sized by each pill's own
+   text (web `.status-pill`; WPF one `StatusPill` style with a fixed `Width` from a resource,
+   never `Auto`). Table columns align by content [DS-12] #5; icons in an icon + label column form
    one vertical line [DS-12] #6; action icons share a grid.
 2. A status and its indicator (progress ladder, dot, count) sit **side by side in the same
    order everywhere** that status appears — lists, cards, details, reports.
@@ -307,6 +316,13 @@ window [DS-17].
    codes and IDs are one unbreakable unit (`white-space: nowrap`, the phone/code isolated LTR
    with `<bdi dir="ltr">` / WPF `TextWrapping="NoWrap"`). A column that cannot fit them gets
    width from a narrower text column, never from wrapping the number.
+11. **Data always has breathing room on both sides**: no value touches
+   the edge of its cell, pill, badge or field.
+   - Table cells and headers: at least **12 px on each side** (web `padding-inline:14px`; WPF cell
+     and header `Padding="12,0"`), the first and last columns included.
+   - Pills and badges: at least **12 px on each side** beyond the widest label (#1).
+   - Printed tables keep the same space in their units.
+   - Check it in both languages, where the start side swaps [DS-13].
 
 ## [DS-17] In-window dialogs — no popup windows
 

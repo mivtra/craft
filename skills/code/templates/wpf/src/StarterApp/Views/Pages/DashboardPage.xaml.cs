@@ -1,5 +1,6 @@
-using System;
+﻿using System;
 using System.Linq;
+using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using StarterApp.Helpers;
@@ -22,11 +23,15 @@ public partial class DashboardPage : UserControl
 
         Kpis.ItemsSource = new[]
         {
-            new Kpi("", Hue("HueBlue"), Loc.T("L_Dash_Count"), items.Count.ToString("#,0")),
-            new Kpi("", Hue("HueGreen"), Loc.T("L_Dash_Total"), Money(items.Sum(i => i.Amount))),
-            new Kpi("", Hue("HueOrange"), Loc.T("L_Dash_Month"), Money(month.Sum(i => i.Amount))),
-            new Kpi("", Hue("HuePurple"), Loc.T("L_Dash_Average"), Money(items.Count == 0 ? 0 : Math.Round(items.Average(i => i.Amount), 2))),
+            new Kpi("", Hue("HueGold"), Loc.T("L_Dash_Count"), items.Count.ToString("#,0")),
+            new Kpi("", Hue("HueCyan"), Loc.T("L_Dash_Total"), Money(items.Sum(i => i.Amount))),
+            new Kpi("", Hue("HueViolet"), Loc.T("L_Dash_Month"), Money(month.Sum(i => i.Amount))),
+            new Kpi("", Hue("HueEmerald"), Loc.T("L_Dash_Average"), Money(items.Count == 0 ? 0 : Math.Round(items.Average(i => i.Amount), 2))),
         };
         Latest.ItemsSource = items.Take(8).ToList();
+
+        // الحدّ الطيفي يدور فقط حين تكون حركات ويندوز مفعّلة وليس التباين العالي [DS-18] #9.
+        if (!SystemParameters.ClientAreaAnimation || SystemParameters.HighContrast)
+            Hero.Triggers.Clear();
     }
 }

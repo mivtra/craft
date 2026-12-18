@@ -6,7 +6,34 @@
          the latest entries. Replace the numbers with the product's own. -->
     <ScrollViewer VerticalScrollBarVisibility="Auto">
         <StackPanel Margin="0,0,0,16">
-            <ctl:PageHeader Title="{DynamicResource L_Dash_Title}" Subtitle="{DynamicResource L_Dash_Lead}"/>
+            <!-- البطل [DS-18] #9: بطاقة زجاجية بحدّ طيفي يدور (الوحيد في الصفحة) وخيط الطيف تحت العنوان. -->
+            <Border x:Name="Hero" Style="{StaticResource GlassCard}" CornerRadius="16" BorderThickness="1.5" Margin="0,0,0,12" Padding="4,0,4,8">
+                <Border.BorderBrush>
+                    <LinearGradientBrush x:Name="HoloBrush" StartPoint="0,0" EndPoint="1,1">
+                        <LinearGradientBrush.RelativeTransform>
+                            <RotateTransform x:Name="HoloRotate" CenterX="0.5" CenterY="0.5" Angle="0"/>
+                        </LinearGradientBrush.RelativeTransform>
+                        <GradientStop Color="{StaticResource HueGoldColor}" Offset="0"/>
+                        <GradientStop Color="{StaticResource HueCyanColor}" Offset="0.33"/>
+                        <GradientStop Color="{StaticResource HueVioletColor}" Offset="0.66"/>
+                        <GradientStop Color="{StaticResource HueEmeraldColor}" Offset="1"/>
+                    </LinearGradientBrush>
+                </Border.BorderBrush>
+                <Border.Triggers>
+                    <EventTrigger RoutedEvent="FrameworkElement.Loaded">
+                        <BeginStoryboard x:Name="HoloStory">
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetName="HoloRotate" Storyboard.TargetProperty="Angle" From="0" To="360"
+                                                 Duration="0:0:12" RepeatBehavior="Forever"/>
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </EventTrigger>
+                </Border.Triggers>
+                <StackPanel>
+                    <ctl:PageHeader Title="{DynamicResource L_Dash_Title}" Subtitle="{DynamicResource L_Dash_Lead}"/>
+                    <Rectangle Style="{StaticResource SpectrumLine}" Margin="12,0,0,0"/>
+                </StackPanel>
+            </Border>
 
             <!-- Negative end margin cancels the last card's gap so its edge meets the header's [DS-16] -->
             <ItemsControl x:Name="Kpis" Margin="0,0,-8,8">
@@ -33,7 +60,7 @@
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
 
-            <Border Style="{StaticResource Card}">
+            <Border Style="{StaticResource GlassCard}">
                 <StackPanel Margin="16">
                     <TextBlock Style="{StaticResource CardTitle}" Text="{DynamicResource L_Dash_Latest}" Margin="0,0,0,12"/>
                     <DataGrid x:Name="Latest" Style="{StaticResource DataTable}" MaxHeight="360">

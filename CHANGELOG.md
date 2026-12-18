@@ -1,5 +1,16 @@
 # Changelog — Mivtra Craft
 
+## 1.4.0
+
+- `design`: the Craft look becomes the reference identity, in both themes.
+  - Vivid hues, a moving space backdrop on every page, glow, glass cards and blocks, the portal card.
+  - A new user starts in dark; levels full, soft and off (full on a desktop pointer, soft on touch).
+  - A flat white-and-grey product is now a defect in the design check.
+  - WPF gets the look as far as it allows: hue glow, spectrum line, glass card by gradient, a rotating
+    holo border on the hero, a star-field backdrop and the portal card.
+- Web starter (Pro): space tokens and glow in both themes, `space.js`, `.portal`, default theme dark.
+- WPF starter: four vivid hues, `GlassCard`, `PortalCard`, `StarField` and the dashboard hero.
+
 ## 1.3.2
 
 - `design`: tables align by what they hold.

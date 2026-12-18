@@ -94,15 +94,31 @@ then B inside; a full-window overlay `Grid` on top hosts the in-window dialogs
 (`SheetHost.Attach(overlay, content…)`) [DS-17]. Write the start side as `Left`; `DockPanel.Dock="Left"` lands on the right in Arabic.
 Reference skeletons: `{Brand}.Ui.Probe/WorkspaceWindow.xaml`, `FormWindow.xaml`.
 
-## Effects and image blocks [DS-18] [DS-19]
+## Effects, image blocks and the Craft look [DS-18] [DS-19]
 
-Light touches only, each its own planned change rendered in the Probe first. Allowed: the group
-hue tiles that exist, and an image header — a `Grid` with an `Image` (`Stretch="UniformToFill"`,
-decorative, `IsHitTestVisible="False"`) under a `Border` whose background is a
-`LinearGradientBrush` from `BgBase` at the text side to transparent, the same idea as the web
-`--scrim-side`. The picture is a bundled resource, one per theme. Not allowed: glass (WPF blur
-effects are software-rendered and slow), 3D, tilt, sound.
+**the Craft look, as far as WPF allows**. The starter ships it in
+`StarterApp` (`Themes/AppStyles.xaml`, `Views/Controls/StarField.cs`, `MainWindow.xaml`,
+`DashboardPage.xaml`); a product keeps it and a sibling product copies it. Render each part in the
+Probe first, then in the product, dark and light.
 
+| Part | Resource | How |
+|---|---|---|
+| Four vivid hues | `HueGold` `HueCyan` `HueViolet` `HueEmerald` (+ `…Color`) and `SpectrumBrush` | identity, never a state [DS-0] #7; mid-brightness so they read on both themes |
+| Glow on a hue tile | `HueTile` | a second `Border` behind the tile, same hue at 42 % opacity, `BlurEffect Radius=14` — only on a small tile, never on a card or a window |
+| Spectrum line | `SpectrumLine` (`Rectangle`) | 3 px, under a hero title or on a card edge |
+| Glass card | `GlassCard` | a `LinearGradientBrush` from `BgLayer2` to `BgLayer1` (so it follows the theme) + `DividerBrush` edge + a soft shadow. **Real glass is not allowed**: `BlurEffect` on a large area is software-rendered |
+| Holo border | the hero `Border` on the dashboard | a local `LinearGradientBrush` (never from a style: a style-sealed brush cannot be animated) with a `RotateTransform` animated 0 → 360° over 12 s, `RepeatBehavior="Forever"`. One per page. Removed in code when `SystemParameters.ClientAreaAnimation` is off or High Contrast is on |
+| Portal card | `PortalCard` (on `GlassCard`) | 16 px radius, 16 px padding, rises 4 px on hover; content order as the web portal [DS-18] #12 |
+| Moving backdrop | `ctl:StarField` behind `ContentHost` | draws the perspective floor grid, the gold centre line and ~110 twinkling stars in the four hues from the theme resources; ≤ 30 fps through `CompositionTarget.Rendering`; stops when the window is deactivated or hidden; one still frame when Windows animations are off; draws nothing in High Contrast |
+
+Light theme: the same resources; the backdrop and the glass follow `DividerBrush`, `BgLayer1` and
+`BgLayer2`, so nothing is hard-coded per theme. **Not allowed in WPF:** WebGL scene, tilt, sound,
+`BlurEffect` on anything wider than a tile, an animation on a text field or a grid row.
+
+**Image header** (unchanged): a `Grid` with an `Image` (`Stretch="UniformToFill"`, decorative,
+`IsHitTestVisible="False"`) under a `Border` whose background is a `LinearGradientBrush` from
+`BgBase` at the text side to transparent, the same idea as the web `--scrim-side`. The picture is
+a bundled resource, one per theme.
 ## Deviations from Spectrum 2 (measured, do not revert)
 
 Small controls 28 not 24 (Cairo line box) · 1px border on every field · field border gray-500

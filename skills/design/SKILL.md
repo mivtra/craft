@@ -1,6 +1,6 @@
 ---
 name: "design"
-description: "Visual design authority for every {Brand} product — web (PHP / ASP.NET) and C# WPF. One identity modelled on the Craft web identity (`kit-web`): Cairo font, light AND dark themes, Arabic AND English with RTL/LTR, collapsible icon sidebar, the split sign-in screen (logo, contact and social links from Settings), the compact About window, strict alignment, soft motion, the effects layer (glass, spectral hues, 3D dashboard scene, image blocks with backdrops), strict responsive fit. Use for ANY screen, page, window, form, table, dialog, theme, XAML, CSS, color, size, icon, layout, animation, effect, background image or style work — even when the request sounds purely functional (\"add a suppliers screen\"). Part of the code · product · design set."
+description: "Visual design authority for every {Brand} product — web (PHP / ASP.NET) and C# WPF. One identity: the Craft look (vivid hues, moving space backdrop, glow, glass cards) on the the Craft web identity (`kit-web`) shell: Cairo font, light AND dark themes (dark first), Arabic AND English with RTL/LTR, collapsible icon sidebar, the split sign-in screen (logo, contact and social links from Settings), the compact About window, strict alignment, soft motion, the effects layer (glass, spectral hues, 3D dashboard scene, image blocks with backdrops), strict responsive fit. Use for ANY screen, page, window, form, table, dialog, theme, XAML, CSS, color, size, icon, layout, animation, effect, background image or style work — even when the request sounds purely functional (\"add a suppliers screen\"). Part of the code · product · design set."
 ---
 
 # Design — how every {Brand} product looks
@@ -22,18 +22,22 @@ in one line). Design never loads the other two.
 
 ## [DS-0] Owner decisions — fixed
 
-1. **Reference identity = the Craft web identity (`kit-web`)**; `kit-web` is the reference for motion and
-   status display. Every product is a sibling: same font, shell, login, About, radii, shadows, icons.
-2. **Light and dark themes, always.** Same token names, two value sets. Switch in the top bar
-   (WPF: the View menu) and on the sign-in screen; the switch is **instant**, never "at the next
-   start" [DS-7]. Saved per user [PRD-5].
+1. **Reference look = the Craft look**: the vivid hues, the deep space
+   backdrop, the glow, the moving backdrop and the glass cards and blocks the Craft look are **the identity of every product**, not an optional extra [DS-18]. the Craft web identity (`kit-web`) stays
+   the reference for **structure** (shell, sidebar, sign-in, About, control radii); `kit-web`
+   1.1 for motion and status display. Every product is a sibling: same font, shell, login, About,
+   radii, shadows, icons, and the same look.
+2. **Light and dark themes, always — both carry the Craft look**.
+   Same token names, two value sets. **A new user starts in dark** until they choose; the choice
+   is saved per user [PRD-5]. Switch in the top bar (WPF: the View menu) and on the sign-in screen;
+   the switch is **instant**, never "at the next start" [DS-7].
 3. **Arabic and English, always**, switched at run time; direction from the language.
 4. **Cairo**, embedded/self-hosted, the only typeface; sizes from the platform ramp; never a setting.
 5. **Alignment is a first-class rule** [DS-16].
 6. **Delight, not decoration («دلع»)**: soft visible motion and finished details on every
    screen [DS-6] — the product must feel made with care, never a bare admin template. Depth,
-   light and colour come from the effects layer [DS-18] and image blocks [DS-19], always over
-   the identity, never instead of it.
+   light, glow and colour come from the Craft look [DS-18] and image blocks [DS-19]; the
+   structure of the shell comes from the Craft web identity (`kit-web`) [DS-0] #1. A flat white-and-grey product is a defect.
 7. **Color = identity, state = shape**; on a collision the state gives up its color.
 8. **One primary button per view or dialog.**
 9. **Original identity only**; no third-party logos or trade dress.
@@ -139,7 +143,9 @@ No message boxes for validation.
    progress and status marks **draw** in (the approval ladder climbs rung by rung) · skeleton
    shimmer while loading · page changes use View Transitions where supported.
 3. Motion explains state (arrived, saved, opened, next step); it never delays input, loops only
-   on a live "current" marker, and never moves layout the user is reading.
+   on a live "current" marker, and never moves layout the user is reading. **Owner exception:** the Craft look's ambient loops — the moving
+   backdrop, the holo border, the pulse and the breathing tile [DS-18] #5 #10 #12 — run at level
+   `full` only, never on a form field or a table row, and stop under reduced motion.
 4. `prefers-reduced-motion` turns all of it off. Check end states with transitions disabled.
 5. WPF: what `Shared` ships (popup fade, state transitions), plus the in-window dialog motion
    [DS-17] and the theme fade [DS-7.2]; no other per-product storyboards.
@@ -238,7 +244,7 @@ a centered in-window card [DS-17] with the layout of `Shared` `{Brand}.Ui.Views.
    control without tooltip · text clipped or overlapping an icon · horizontal page scroll · an
    input with `dir` · a one-theme token · a hover/selected state unreadable in either theme ·
    anything in [DS-16] misaligned · icons in an icon + label column not on one vertical line · a bar or rail short of full height/width — the sidebar shorter than the screen or the page, or narrower than its width, in any capture · a password field
-   without the eye · a screen not checked in both themes and languages · a popup window opened
+   without the eye · a flat product with none of the Craft look [DS-18] · a screen not checked in both themes and languages · a popup window opened
    after the main window exists [DS-17] · a theme change that needs a restart · an export or
    backup icon in the top bar · a table page without Excel/PDF in its header · a multi-line
    field narrower than its form · a literal color in `effects.css` · text over an image without
@@ -345,16 +351,19 @@ window [DS-17].
    Border, not on the border that holds the text (wpf.md trap 7).
 6. Web: dialogs are already in-page (`web.md`); this rule changes nothing there.
 
-## [DS-18] Effects layer and spectral hues
+## [DS-18] the Craft look — effects layer and spectral hues
 
-The "command centre" feel — depth, light and colour — over the identity, never instead of it.
-Built ready in the web starter (`code/templates/web`, Pro edition: `effects.css`, `effects.js`,
-`scene.js`, enforced by `tests/EffectsTest.php`); tokens, classes and traps in `references/effects.md`.
+The "command centre" feel — vivid hues, a deep space backdrop, glow, glass cards and blocks — is
+**the identity of every product** [DS-0] #1, in both themes. The reference is the Craft web starter (its stylesheet, script and tokens); the web starter ships it ready
+(`code/templates/web`, Pro edition: `effects.css`, `effects.js`, `space.js`, `scene.js`, enforced by
+`tests/EffectsTest.php`); tokens, classes and traps in `references/effects.md`.
 
-1. **Three levels** on `<html data-fx>`: `full` (everything) · `soft` (glass, hues, pointer
-   light; no tilt, no dive, no 3D) · `off` (flat surfaces, the identity as before). Chosen before
-   first paint from the device's saved choice, else from the device (touch, low memory or data
-   saver → `soft`). A top-bar button cycles them and saves per device, not per account.
+1. **Three levels** on `<html data-fx>`: `full` (everything) · `soft` (glass, hues, glow, pointer
+   light, one still frame of the backdrop; no tilt, no dive, no loops, no 3D) · `off` (flat
+   surfaces, for a user who asks for it). **The default is `full` on a desktop with a real
+   pointer, `soft` on touch, low memory or data saver.** Chosen before first paint from the
+   device's saved choice, else from the device. A top-bar button cycles them and saves per
+   device, not per account.
    `prefers-reduced-motion` keeps the look and stops every movement and the 3D scene;
    `prefers-reduced-transparency` drops the glass.
 2. **Four spectral hues** (`--hue-1…4`) are **identities** [DS-4] #1: a sidebar group, its pages,
@@ -383,9 +392,36 @@ Built ready in the web starter (`code/templates/web`, Pro edition: `effects.css`
 8. **Budgets**: keyframes move `transform` and `opacity` only; one frame of work per pointer
    move; no library, no CDN; each image ≤ 80 KB; everything still works at `off` and without JS.
    Print drops the stage, the images, the scrims and the glass.
-9. **WPF**: light touches only, each as its own planned change — hue tiles (already there) and
-   an image header (`ImageBrush` under a scrim `Border` with the same opacities). No glass, no
-   3D, no tilt, no sound.
+9. **WPF: the Craft look as far as WPF allows**, in `Shared` so every
+   sibling gets it (see `references/wpf.md` § Craft look): the same hue tokens in both themes ·
+   hue tiles with a glow (a blurred copy behind a small tile, radius ≤ 14) · the spectrum gradient line under hero
+   titles and on metric cards · the animated holo border on the one hero (a `Storyboard` moving
+   the gradient stops) · translucent layered card brushes over a backdrop (the glass is **faked
+   with translucent brushes**, never `BlurEffect` on a large area) · the portal card · the
+   gradient-clipped title · count-up numbers · a pulsing status lamp · a light star-field
+   backdrop behind the main content (≤ 30 fps, paused when the window is inactive or minimized).
+   Everything off under High Contrast and when Windows animations are off
+   (`SystemParameters.ClientAreaAnimation`). No WebGL scene, no sound.
+10. **The moving backdrop** (web, `space.js`, plain 2D canvas, no library): a city skyline on the
+    horizon, a perspective floor grid that advances slowly with one accent line, four dashed
+    orbit rings, and drifting data stars in the four hues; parallax from the pointer; a short
+    «dive» zoom on arrival. Fixed behind **every page** (`.fx-stage`), not only the dashboard.
+    Colours are read from the `--space-*` and hue tokens so it follows the theme the moment it
+    changes. ≤ 40 fps, paused while the tab is hidden or the canvas is off screen, one still frame
+    at `soft` and under reduced motion, absent at `off` and in print.
+11. **Glow**: a hue tile and a status face carry `0 0 0 4px <hue-soft>, 0 12px 26px -12px <hue>`;
+    a progress bar carries a soft glow in its own hue; the live lamp pulses; a card under the
+    pointer lights with the spotlight. Glow is identity, never a state [DS-0] #7.
+12. **The portal card** (`.portal`, the office's agent card): a thin hue line on top, then the
+    group chip and the next event, the glowing face with its status lamp, name and role, a
+    two-line «what is happening now» box (fixed height so a row of portals is level), an
+    optional progress bar, and a footer with the status and «details». The whole card is one
+    link; it tilts and lights under a real pointer. Use it wherever a list of **things that act
+    or live** (channels, agents, devices, branches) reads better as blocks than as rows; a list of
+    records keeps the table [DS-9] #6.
+13. **Light theme keeps the look**, quieter: the same hues, the soft hue tint, glass over a
+    pale backdrop, glow reduced by the tokens — never a plain white page. Both themes are
+    checked [DS-13].
 
 ## [DS-19] Image blocks
 

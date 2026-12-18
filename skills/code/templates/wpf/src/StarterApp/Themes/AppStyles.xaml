@@ -36,6 +36,36 @@
     <SolidColorBrush x:Key="HuePink" Color="#FFE0457B"/>
     <SolidColorBrush x:Key="HueSlate" Color="#FF7A8699"/>
 
+    <!-- ============================================================
+         المظهر المرجعي [DS-18] #9: الدرجات الأربع الزاهية (ذهبي، سماوي، بنفسجي، زمردي) وطيفها.
+         هوية لا حالة [DS-0 #7]. هي نفسها في الثيمين: متوسطة السطوع فتُقرأ على الداكن والفاتح،
+         والتوهج يخفّ في الفاتح بنفسه لأن الأسطح أفتح.
+         ============================================================ -->
+    <Color x:Key="HueGoldColor">#FFF59E0B</Color>
+    <Color x:Key="HueCyanColor">#FF22D3EE</Color>
+    <Color x:Key="HueVioletColor">#FFA78BFA</Color>
+    <Color x:Key="HueEmeraldColor">#FF34D399</Color>
+    <SolidColorBrush x:Key="HueGold" Color="{StaticResource HueGoldColor}"/>
+    <SolidColorBrush x:Key="HueCyan" Color="{StaticResource HueCyanColor}"/>
+    <SolidColorBrush x:Key="HueViolet" Color="{StaticResource HueVioletColor}"/>
+    <SolidColorBrush x:Key="HueEmerald" Color="{StaticResource HueEmeraldColor}"/>
+    <LinearGradientBrush x:Key="SpectrumBrush" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="{StaticResource HueGoldColor}" Offset="0"/>
+        <GradientStop Color="{StaticResource HueCyanColor}" Offset="0.33"/>
+        <GradientStop Color="{StaticResource HueVioletColor}" Offset="0.66"/>
+        <GradientStop Color="{StaticResource HueEmeraldColor}" Offset="1"/>
+    </LinearGradientBrush>
+
+    <!-- خيط الطيف تحت عنوان بارز أو على حافة بطاقة. -->
+    <Style x:Key="SpectrumLine" TargetType="Rectangle">
+        <Setter Property="Height" Value="3"/>
+        <Setter Property="Width" Value="120"/>
+        <Setter Property="RadiusX" Value="1.5"/>
+        <Setter Property="RadiusY" Value="1.5"/>
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="Fill" Value="{StaticResource SpectrumBrush}"/>
+    </Style>
+
     <!-- مربّع أيقونة ملوّن: خلفية بلون الهوية بشفافية 15٪ والأيقونة باللون نفسه -->
     <Style x:Key="HueTile" TargetType="ContentControl">
         <Setter Property="Focusable" Value="False"/>
@@ -46,6 +76,11 @@
             <Setter.Value>
                 <ControlTemplate TargetType="ContentControl">
                     <Grid>
+                        <!-- التوهج: ظلّ بلون الهوية خلف المربّع (BlurEffect على مربّع صغير فقط، لا على مساحة كبيرة). -->
+                        <Border Background="{TemplateBinding Foreground}" Opacity="0.42" CornerRadius="{StaticResource CardRadius}" Margin="2,6,2,-2" IsHitTestVisible="False">
+                            <Border.Effect><BlurEffect Radius="14" KernelType="Gaussian"/></Border.Effect>
+                        </Border>
+                        <Border Background="{StaticResource BgLayer2Brush}" CornerRadius="{StaticResource CardRadius}"/>
                         <Border Background="{TemplateBinding Foreground}" Opacity="0.16" CornerRadius="{StaticResource CardRadius}"/>
                         <TextBlock FontFamily="{StaticResource IconFont}" Text="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}"
                                    FontSize="{StaticResource FontSizeCardTitle}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
@@ -113,6 +148,53 @@
          ============================================================ -->
     <Style x:Key="Card" TargetType="Border" BasedOn="{StaticResource Section}">
         <Setter Property="Padding" Value="0"/>
+    </Style>
+
+    <!-- البطاقة الزجاجية [DS-18] #9: تدرّج بين سطحَي الثيم (يتبعه تلقائيًا) وحافة علوية لامعة. الزجاج الحقيقي
+         (شفافية فوق ضباب) غير ممكن في WPF بلا BlurEffect مكلف، فيُحاكى بالتدرّج. -->
+    <Style x:Key="GlassCard" TargetType="Border">
+        <Setter Property="CornerRadius" Value="{StaticResource CardRadius}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="BorderBrush" Value="{StaticResource DividerBrush}"/>
+        <Setter Property="Background">
+            <Setter.Value>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="{StaticResource BgLayer2Color}" Offset="0"/>
+                    <GradientStop Color="{StaticResource BgLayer1Color}" Offset="1"/>
+                </LinearGradientBrush>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Effect">
+            <Setter.Value><DropShadowEffect BlurRadius="14" ShadowDepth="0" Opacity="0.22" Color="Black"/></Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- البوّابة: بطاقة لشيء يعمل أو يعيش (قناة، جهاز، فرع). خيط درجتها في أعلاها، وترتفع عند المرور.
+         المحتوى بالترتيب: الغرفة والحدث التالي ← وجه متوهّج بنقطة حالة ← ما يجري الآن (سطران) ← التقدّم ← الحال. -->
+    <Style x:Key="PortalCard" TargetType="Border" BasedOn="{StaticResource GlassCard}">
+        <Setter Property="CornerRadius" Value="16"/>
+        <Setter Property="Padding" Value="16"/>
+        <Setter Property="RenderTransform">
+            <Setter.Value><TranslateTransform Y="0"/></Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Trigger.EnterActions>
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetProperty="RenderTransform.(TranslateTransform.Y)" To="-4" Duration="0:0:0.18"/>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </Trigger.EnterActions>
+                <Trigger.ExitActions>
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetProperty="RenderTransform.(TranslateTransform.Y)" To="0" Duration="0:0:0.18"/>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </Trigger.ExitActions>
+            </Trigger>
+        </Style.Triggers>
     </Style>
 
     <Style x:Key="CardHeader" TargetType="Border">
